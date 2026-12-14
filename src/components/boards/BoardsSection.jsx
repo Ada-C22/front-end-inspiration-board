@@ -1,40 +1,38 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import BoardList from './BoardList.jsx';
 import NewBoardForm from './NewBoardForm.jsx';
 import './Boards.css';
 
-const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
-  // Temporary mock data
-  const [boardsData, setBoardsData] = useState([
-    {
-      board_id: 1,
-      title: 'Daily Inspiration',
-      owner: 'Emma',
-    },
-    {
-      board_id: 2,
-      title: 'Programming Jokes',
-      owner: 'Anna',
-    },
-    {
-      board_id: 3,
-      title: 'Positive Thoughts',
-      owner: 'Sarah',
-    },
-  ]);
+const BASE_URL = import.meta.env.VITE_APP_BACKEND_URL;
 
-  // Control form visibility
+const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
+  const [boardsData, setBoardsData] = useState([]);
   const [isBoardFormVisible, setIsBoardFormVisible] = useState(true);
+
+  // Get all boards
+  useEffect(() => {
+    axios.get(`${BASE_URL}/boards`)
+      .then((response) => {
+        setBoardsData(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
 
   // Create a new board
   const createNewBoard = (title, owner) => {
-    const newBoard = {
-      board_id: Date.now(),
+    return axios.post(`${BASE_URL}/boards`, {
       title: title,
       owner: owner,
-    };
-
-    setBoardsData([...boardsData, newBoard]);
+    })
+      .then((response) => {
+        setBoardsData((previousBoards) => [
+          ...previousBoards,
+          response.data,
+        ]);
+      });
   };
 
   // Show or hide the new board form

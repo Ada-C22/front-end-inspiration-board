@@ -21,13 +21,19 @@ const NewBoardForm = ({ createNewBoard }) => {
       return;
     }
 
-    // Create a new board
-    createNewBoard(title.trim(), owner.trim());
-
-    // Clear form fields and error message
-    setTitle('');
-    setOwner('');
+    // Clear previous error
     setError('');
+
+    // Create a new board
+    createNewBoard(title.trim(), owner.trim())
+      .then(() => {
+        setTitle('');
+        setOwner('');
+        setError('');
+      })
+      .catch(() => {
+        setError('Unable to create board.');
+      });
   };
 
   return (
