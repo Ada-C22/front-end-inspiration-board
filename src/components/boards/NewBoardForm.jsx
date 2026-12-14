@@ -3,16 +3,31 @@ import { useState } from 'react';
 const NewBoardForm = ({ createNewBoard }) => {
   const [title, setTitle] = useState('');
   const [owner, setOwner] = useState('');
+  const [error, setError] = useState('');
 
   // Handle form submission
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    createNewBoard(title, owner);
+    // Validate title
+    if (title.trim() === '') {
+      setError('Board title is required.');
+      return;
+    }
 
-    // Clear form fields
+    // Validate owner
+    if (owner.trim() === '') {
+      setError('Board owner is required.');
+      return;
+    }
+
+    // Create a new board
+    createNewBoard(title.trim(), owner.trim());
+
+    // Clear form fields and error message
     setTitle('');
     setOwner('');
+    setError('');
   };
 
   return (
@@ -36,6 +51,12 @@ const NewBoardForm = ({ createNewBoard }) => {
         onChange={(event) => setOwner(event.target.value)}
         placeholder="Enter your name"
       />
+
+      {error && (
+        <p className="board-error" role="alert">
+          {error}
+        </p>
+      )}
 
       <button type="submit">Create Board</button>
     </form>
