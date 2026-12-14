@@ -22,3 +22,44 @@
 .selected-board {
   margin-top: 20px;
 }
+
+.board-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  max-width: 400px;
+}
+
+.board-form input {
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 6px;
+}
+
+.board-form button {
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.board-error {
+  color: #c62828;
+  font-size: 14px;
+  margin: 0;
+}
+
+.toggle-board-form-button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+  cursor: pointer;
+}
+
+.toggle-board-form-button:hover {
+  background-color: lightgray;
+}

@@ -1,26 +1,44 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 import BoardList from './BoardList.jsx';
+import NewBoardForm from './NewBoardForm.jsx';
 import './Boards.css';
 
+const BASE_URL = import.meta.env.VITE_APP_BACKEND_URL;
+
 const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
-  // Temporary mock data
-  const [boardsData] = useState([
-    {
-      board_id: 1,
-      title: 'Daily Inspiration',
-      owner: 'Emma',
-    },
-    {
-      board_id: 2,
-      title: 'Programming Jokes',
-      owner: 'Anna',
-    },
-    {
-      board_id: 3,
-      title: 'Positive Thoughts',
-      owner: 'Sarah',
-    },
-  ]);
+  const [boardsData, setBoardsData] = useState([]);
+  const [isBoardFormVisible, setIsBoardFormVisible] = useState(true);
+
+  // Get all boards
+  useEffect(() => {
+    axios.get(`${BASE_URL}/boards`)
+      .then((response) => {
+        setBoardsData(response.data);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }, []);
+
+  // Create a new board
+  const createNewBoard = (title, owner) => {
+    return axios.post(`${BASE_URL}/boards`, {
+      title: title,
+      owner: owner,
+    })
+      .then((response) => {
+        setBoardsData((previousBoards) => [
+          ...previousBoards,
+          response.data,
+        ]);
+      });
+  };
+
+  // Show or hide the new board form
+  const toggleBoardForm = () => {
+    setIsBoardFormVisible(!isBoardFormVisible);
+  };
 
   return (
     <section className="boards-section">
@@ -44,6 +62,19 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
           <p>No board selected</p>
         )}
       </div>
+
+      <button
+        type="button"
+        className="toggle-board-form-button"
+        onClick={toggleBoardForm}
+        aria-expanded={isBoardFormVisible}
+      >
+        {isBoardFormVisible ? 'Hide Form' : 'Show Form'}
+      </button>
+
+      {isBoardFormVisible && (
+        <NewBoardForm createNewBoard={createNewBoard} />
+      )}
     </section>
   );
 };
