@@ -1,0 +1,29 @@
+/* layout: cards on the left/form on the right */
+.cards-section {
+  display: flex;
+  gap: 2rem;
+}
+
+/* cards wrap onto new rows */
+.card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* yellow sticky note */
+.card {
+  background: #fff59d;
+  width: 160px;
+  min-height: 160px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.card-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
