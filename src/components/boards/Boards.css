@@ -43,3 +43,23 @@
   border-radius: 6px;
   cursor: pointer;
 }
+
+.board-error {
+  color: #c62828;
+  font-size: 14px;
+  margin: 0;
+}
+
+.toggle-board-form-button {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid gray;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+  cursor: pointer;
+}
+
+.toggle-board-form-button:hover {
+  background-color: lightgray;
+}

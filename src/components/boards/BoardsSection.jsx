@@ -23,6 +23,9 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
     },
   ]);
 
+  // Control form visibility
+  const [isBoardFormVisible, setIsBoardFormVisible] = useState(true);
+
   // Create a new board
   const createNewBoard = (title, owner) => {
     const newBoard = {
@@ -32,6 +35,11 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
     };
 
     setBoardsData([...boardsData, newBoard]);
+  };
+
+  // Show or hide the new board form
+  const toggleBoardForm = () => {
+    setIsBoardFormVisible(!isBoardFormVisible);
   };
 
   return (
@@ -57,7 +65,18 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
         )}
       </div>
 
-      <NewBoardForm createNewBoard={createNewBoard} />
+      <button
+        type="button"
+        className="toggle-board-form-button"
+        onClick={toggleBoardForm}
+        aria-expanded={isBoardFormVisible}
+      >
+        {isBoardFormVisible ? 'Hide Form' : 'Show Form'}
+      </button>
+
+      {isBoardFormVisible && (
+        <NewBoardForm createNewBoard={createNewBoard} />
+      )}
     </section>
   );
 };
