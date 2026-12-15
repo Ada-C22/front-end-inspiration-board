@@ -152,3 +152,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Board search */
+
+.board-search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333333;
+}
+
+.board-search:focus {
+  outline: 2px solid #849c88;
+}
+
+.no-boards-message {
+  color: #666666;
+  font-size: 14px;
+}
