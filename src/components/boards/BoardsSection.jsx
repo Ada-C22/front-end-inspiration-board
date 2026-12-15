@@ -42,19 +42,22 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
 
   return (
     <section className="boards-section">
-      <h2>Boards</h2>
 
-      <BoardList
-        boardsData={boardsData}
-        selectedBoard={selectedBoard}
-        onBoardSelect={onBoardSelect}
-      />
+      <div className="boards-column">
+        <h2>Boards</h2>
+
+        <BoardList
+          boardsData={boardsData}
+          selectedBoard={selectedBoard}
+          onBoardSelect={onBoardSelect}
+        />
+      </div>
 
       <div className="selected-board">
         <h2>Selected Board</h2>
 
         {selectedBoard ? (
-          <div>
+          <div className="selected-board-info">
             <h3>{selectedBoard.title}</h3>
             <p>Created by {selectedBoard.owner}</p>
           </div>
@@ -63,18 +66,21 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
         )}
       </div>
 
-      <button
-        type="button"
-        className="toggle-board-form-button"
-        onClick={toggleBoardForm}
-        aria-expanded={isBoardFormVisible}
-      >
-        {isBoardFormVisible ? 'Hide Form' : 'Show Form'}
-      </button>
+      <div className="board-form-column">
+        <button
+          type="button"
+          className="toggle-board-form-button"
+          onClick={toggleBoardForm}
+          aria-expanded={isBoardFormVisible}
+        >
+          {isBoardFormVisible ? 'Hide Form' : 'Show Form'}
+        </button>
 
-      {isBoardFormVisible && (
-        <NewBoardForm createNewBoard={createNewBoard} />
-      )}
+        {isBoardFormVisible && (
+          <NewBoardForm createNewBoard={createNewBoard} />
+        )}
+      </div>
+
     </section>
   );
 };
