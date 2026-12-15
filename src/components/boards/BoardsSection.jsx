@@ -9,6 +9,7 @@ const BASE_URL = import.meta.env.VITE_APP_BACKEND_URL;
 const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
   const [boardsData, setBoardsData] = useState([]);
   const [isBoardFormVisible, setIsBoardFormVisible] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
 
   // Get all boards
   useEffect(() => {
@@ -40,17 +41,37 @@ const BoardsSection = ({ selectedBoard, onBoardSelect }) => {
     setIsBoardFormVisible(!isBoardFormVisible);
   };
 
+  // Filter boards by title
+  const filteredBoards = boardsData.filter((board) => {
+    return board.title.toLowerCase().includes(searchTerm.toLowerCase());
+  });
+
   return (
     <section className="boards-section">
 
       <div className="boards-column">
         <h2>Boards</h2>
 
-        <BoardList
-          boardsData={boardsData}
-          selectedBoard={selectedBoard}
-          onBoardSelect={onBoardSelect}
+        <input
+          className="board-search"
+          type="text"
+          placeholder="Search boards..."
+          aria-label="Search boards"
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
         />
+
+        {filteredBoards.length === 0 ? (
+          <p className="no-boards-message">
+            No boards found.
+          </p>
+        ) : (
+          <BoardList
+            boardsData={filteredBoards}
+            selectedBoard={selectedBoard}
+            onBoardSelect={onBoardSelect}
+          />
+        )}
       </div>
 
       <div className="selected-board">
