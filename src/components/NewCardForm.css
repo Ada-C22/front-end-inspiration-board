@@ -1,43 +1,100 @@
-.new-task__form {
-margin-top: 1em;
-display: flex;
-justify-content: center;
+
+.new-card-form {
+  padding: 20px;
+  margin-bottom: 25px;
+  background: #fbfcfd;
+  border: 1px solid #dce3e9;
+  border-radius: 14px;
 }
 
-.new-task__fields {
-display: grid;
-grid-template-columns: 1fr 1fr;
-width: 400px;
-row-gap: 20px;
+.new-card-form-title {
+  margin: 0 0 18px;
+  color: #354154;
+  font-size: 17px;
+  font-weight: 750;
 }
 
-.new-task__fields label {
-font-weight: bolder;
-font-size: 1.2em;
+.new-card-form-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.new-task__submit {
-grid-column: span 2;
+.new-card-input {
+  flex: 1;
+  min-width: 0;
+  height: 53px;
+  padding: 0 16px;
+  font-size: 15px;
+  background: white;
+  border: 1px solid #cbd5df;
+  border-radius: 10px;
 }
 
-.new-task__form h2 {
-font-size: 1.5em;
-}
-#imageUpload {
-  display: block;
-  margin: 12px 0;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-top: 15px;
+.new-card-submit {
+  min-height: 53px;
+  padding: 0 22px;
+  color: white;
+  font-weight: 750;
+  background: #df7900;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
 }
 
-form img {
-  width: 200px;
+.new-card-submit:hover {
+  background: #c96b00;
+}
+
+.new-card-counter {
+  margin: 10px 3px 16px;
+  color: #64748b;
+  text-align: right;
+  font-size: 12px;
+}
+
+.image-upload-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.image-upload-section .upload-button {
+  cursor: pointer;
+}
+
+.image-preview-container {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.image-preview {
+  width: 220px;
   height: 150px;
   object-fit: cover;
   border-radius: 10px;
-  margin-top: 10px;
+  border: 1px solid #dce3e9;
+}
+
+.card-file-input {
+  display: none;
+}
+
+.error-message {
+  color: #c03939;
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .new-card-form-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .new-card-submit {
+    width: 100%;
+  }
 }

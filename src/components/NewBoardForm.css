@@ -1,25 +1,62 @@
-.new-task__form {
-margin-top: 1em;
-display: flex;
-justify-content: center;
+
+.new-board-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
 }
 
-.new-task__fields {
-display: grid;
-grid-template-columns: 1fr 1fr;
-width: 400px;
-row-gap: 20px;
+.new-board-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.new-task__fields label {
-font-weight: bolder;
-font-size: 1.2em;
+.new-board-field label {
+  color: #354154;
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.new-task__submit {
-grid-column: span 2;
+.new-board-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  color: #202b3d;
+  background: #fff;
+  border: 1px solid #cbd5df;
+  border-radius: 10px;
+  font-size: 15px;
 }
 
-.new-task__form h2 {
-font-size: 1.5em;
+.new-board-input::placeholder {
+  color: #a0a7b0;
+}
+
+.new-board-input:focus {
+  outline: none;
+  border-color: #35a9d8;
+  box-shadow: 0 0 0 3px rgba(53, 169, 216, .13);
+}
+
+.new-board-submit {
+  min-height: 50px;
+  padding: 0 18px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  background: #078ac5;
+  border: 1px solid #078ac5;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.new-board-submit:hover {
+  background: #0677a9;
+}
+
+.form-error {
+  margin: 0;
+  color: #c03939;
+  font-size: 13px;
 }

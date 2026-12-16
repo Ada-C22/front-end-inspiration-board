@@ -1,240 +1,132 @@
 
-/* ------------------------------
-1. Global Styles
--------------------------------- */
-
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
+.app-shell {
+  min-height: 100vh;
+  padding: 22px 20px 36px;
+  background: #f1f5f9;
 }
-
-body {
-font-family: "Segoe UI", Arial, sans-serif;
-background-color: #f8f9f7;
-color: #2d3436;
-}
-
-#root {
-min-height: 100vh;
-}
-
-.app {
-width: 100%;
-min-height: 100vh;
-}
-
-/* ------------------------------
-2. Navigation Bar
--------------------------------- */
 
 .app-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 20px 50px;
-background-color: white;
-border-bottom: 1px solid #eeeeee;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 30px;
+  margin-bottom: 24px;
+  color: #f8fafc;
+  background: var(--navy);
+  border-radius: 16px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, .08);
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.app-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  color: #78d8ff;
+  font-size: 27px;
+  border: 1px solid #23678a;
+  border-radius: 12px;
+  background: #18334d;
 }
 
 .app-header h1 {
-font-size: 26px;
-color: #2e5da3;
+  margin: 0 0 5px;
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 800;
+  letter-spacing: -.8px;
 }
 
-.nav-links {
-display: flex;
-align-items: center;
-gap: 25px;
+.app-subtitle {
+  margin: 0;
+  color: #9ba9bc;
+  font-size: 14px;
 }
 
-.nav-links a {
-text-decoration: none;
-color: #41b2b6;
-font-weight: 500;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-/* ------------------------------
-3. Hero Section
--------------------------------- */
-
-.hero {
-text-align: center;
-padding: 55px 20px;
-background-color: #61acbb;
+.header-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  color: #d9e8f6;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: #202d43;
+  border: 1px solid #3b4a61;
+  border-radius: 24px;
 }
 
-.hero h2 {
-font-size: 36px;
-margin-bottom: 15px;
-color: #d5b742;
+.app-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 382px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
 }
 
-.hero p {
-font-size: 17px;
-color: #596b65;
-margin-bottom: 25px;
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
 }
 
-/* ------------------------------
-4. Main Content
--------------------------------- */
-
-.main-content {
-max-width: 1250px;
-margin: 0 auto;
-padding: 35px 30px;
+.panel {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .025);
 }
 
-.section-title {
-font-size: 25px;
-margin-bottom: 25px;
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-/* ------------------------------
-5. Board List
--------------------------------- */
-
-.board-list {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-gap: 25px;
-margin-bottom: 40px;
-}
-
-.board-card {
-background-color: rgb(139, 139, 215);
-border-radius: 14px;
-overflow: hidden;
-box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-transition: transform 0.2s ease;
-cursor: pointer;
-}
-
-.board-card:hover {
-transform: translateY(-5px);
-}
-
-.board-card img {
-width: 100%;
-height: 180px;
-object-fit: cover;
-}
-
-.board-card h3 {
-padding: 15px;
-font-size: 18px;
-}
-
-/* ------------------------------
-6. Inspiration Cards
--------------------------------- */
-
-.card-grid {
-columns: 3 250px;
-column-gap: 20px;
-}
-
-.inspiration-card {
-display: inline-block;
-width: 100%;
-margin-bottom: 20px;
-background-color: white;
-border-radius: 14px;
-overflow: hidden;
-box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-break-inside: avoid;
-}
-
-.inspiration-card img {
-display: block;
-width: 100%;
-height: auto;
-object-fit: cover;
-}
-
-.inspiration-card h3 {
-padding: 12px 15px 5px;
-}
-
-.inspiration-card p {
-padding: 0 15px 15px;
-color: #1c1e67;
-}
-
-/* ------------------------------
-7. Buttons
--------------------------------- */
-
-button {
-background-color: #8e3fa0;
-color: white;
-border: none;
-padding: 11px 20px;
-border-radius: 8px;
-font-size: 15px;
-cursor: pointer;
-transition: background-color 0.2s ease;
-}
-
-button:hover {
-background-color: #1e6157;
-}
-
-/* ------------------------------
-8. Forms
--------------------------------- */
-
-form {
-display: flex;
-flex-direction: column;
-gap: 15px;
-max-width: 450px;
-margin: 20px 0;
-}
-
-input,
-textarea {
-width: 100%;
-padding: 12px;
-border: 1px solid #d5ded9;
-border-radius: 8px;
-font-size: 15px;
-font-family: inherit;
-}
-
-input:focus,
-textarea:focus {
-outline: 2px solid #80b9a9;
-border-color: transparent;
-}
-
-/* ------------------------------
-9. Responsive Design
--------------------------------- */
-
-@media (max-width: 768px) {
-.app-header {
-    padding: 18px 20px;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.hero h2 {
-    font-size: 28px;
+.panel-heading h2 {
+  margin: 0;
+  color: #202b3d;
+  font-size: 19px;
+  font-weight: 750;
 }
 
 .main-content {
-    padding: 25px 18px;
+  min-width: 0;
+  min-height: 600px;
+  padding: 30px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
 }
 
-.card-grid {
-    columns: 2 150px;
-}
+@media (max-width: 900px) {
+  .app-layout { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 480px) {
-.card-grid {
-    columns: 1;
-}
+@media (max-width: 640px) {
+  .app-shell { padding: 12px; }
+  .app-header { align-items: flex-start; flex-direction: column; padding: 18px; }
+  .header-actions { flex-wrap: wrap; }
+  .sidebar { display: flex; }
+  .main-content { padding: 20px 16px; }
 }

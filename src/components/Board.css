@@ -1,34 +1,110 @@
-.tasks__item__toggle {
-cursor: pointer;
-width: 100%;
-text-align: left;
-padding: 0.85em 2.25em 0.85em 1em;
-background-color: rgba(0, 0, 0, 0.05);
-border: 1px solid rgba(0, 0, 0, 0.1);
+
+.board-details {
+  list-style: none;
+  width: 100%;
 }
 
-.tasks__item {
-display: flex;
-align-items: top;
+.board-select-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  padding: 14px 17px;
+  text-align: left;
+  color: #263246;
+  background: #fbfcfd;
+  border: 1px solid #dce3e9;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.tasks__item__toggle:hover {
-background-color: rgba(0, 0, 0, 0.1);
-border-color: rgba(0, 0, 0, 0.15);
+.board-select-btn:hover {
+  background: #f0f9ff;
+  border-color: #36b3e4;
 }
 
-.tasks__item__toggle--completed {
-text-decoration: line-through;
-background-color: blueviolet;
-border-color: rgba(0, 128, 0, 0.2);
+.board-select-btn.selected {
+  background: #f0f9ff;
+  border: 2px solid #36b3e4;
+  padding: 13px 16px;
 }
 
-button.tasks__item__remove {
-top: 50%;
-right: 0;
-height: 100%;
-  /* transform: translateY(-50%); */
-  /* padding: 0.85em 2.25em 0.85em 1em; */
-font-size: 100%;
-margin: 0;
+.board-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
+
+.board-title-row h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.board-checkmark {
+  color: #078ac5;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.board-owner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #7b8795;
+  font-size: 13px;
+}
+
+
+/* .board {
+  width: 100%;
+}
+
+.board-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #dce2e8;
+}
+
+.board-title {
+  margin: 0 0 7px;
+  color: #111b2d;
+  font-size: clamp(23px, 2.4vw, 29px);
+  font-weight: 800;
+  letter-spacing: -.8px;
+}
+
+.board-owner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.board-owner strong { color: #354154; }
+
+.board-count {
+  flex: 0 0 auto;
+  padding: 7px 15px;
+  color: #12658e;
+  font-size: 14px;
+  font-weight: 700;
+  background: #f0faff;
+  border: 1px solid #a9e3fa;
+  border-radius: 22px;
+}
+
+@media (max-width: 560px) {
+  .board-header { flex-direction: column; }
+}
+
+ */

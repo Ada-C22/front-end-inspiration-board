@@ -167,46 +167,288 @@ function App() {
     getAllBoards();
   }, []);
 
-  return (
-    <div className="App">
-      <header className="App-header">
-        <h1> Travel Destination Ideas</h1>
-      </header>
-      <main>
+return (
+  <div className="app-shell">
+    {/* Header */}
+    <header className="app-header">
+      <div className="app-brand">
+        <div className="app-brand-icon">◎</div>
         <div>
+          <h1>Travel Inspiration Board</h1>
+          <p className="app-subtitle">
+            Explore the World — Save Your Travel Dreams
+          </p>
+        </div>
+      </div>
+
+      <div className="header-actions">
+        <span className="header-pill">
+          📍 {selectedBoard
+            ? `Active: ${selectedBoard.title}`
+            : "Explore your next adventure"}
+        </span>
+      </div>
+    </header>
+
+    {/* Main Layout */}
+    <div className="app-layout">
+
+      {/* Left Sidebar */}
+      <aside className="sidebar">
+
+        {/* New Board Form */}
+        <section className="panel">
+          <div className="panel-heading">
+            <h2>New Board</h2>
+
+            <button
+              className="toggle-form-button"
+              type="button"
+              onClick={() => {
+                setIsBoardFormVisible((prev) => !prev);
+                setBoardError("");
+              }}
+            >
+              {isBoardFormVisible ? "Hide Form" : "Show Form"}
+            </button>
+          </div>
+
           {isBoardFormVisible && (
             <NewBoardForm onAddBoardCallback={handleNewBoard} />
           )}
-          {boardError && <p className="error-message">{boardError}</p>}
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            setIsBoardFormVisible((prev) => !prev);
-            setBoardError("");
-          }}
-        >
-          {isBoardFormVisible ? "Hide New Board Form" : "Show New Board Form"}
-        </button>
-        {!selectedBoard && <h2>Select a Board from the Board List!</h2>}
-        <BoardList boards={boardData} onSelectBoard={handleSelectBoard} />
-        {selectedBoard && (
-          <div>
-            <h2>
-              {selectedBoard.title} — {selectedBoard.owner}
-            </h2>
+
+          {boardError && (
+            <p className="error-message">{boardError}</p>
+          )}
+        </section>
+
+        {/* All Boards */}
+        <section className="panel">
+          <BoardList
+            boards={boardData}
+            onSelectBoard={handleSelectBoard}
+            selectedBoard={selectedBoard}
+          />
+        </section>
+
+      </aside>
+
+      {/* Right Main Content */}
+      <main className="main-content">
+
+        {!selectedBoard ? (
+          <div className="card-list-empty">
+            <h2>Welcome to Explore the World!</h2>
+            <p>Select a travel board to see your inspiration cards.</p>
+          </div>
+        ) : (
+          <section className="board">
+
+            {/* Board Header */}
+            <div className="board-header">
+              <div>
+                <h2 className="board-title">
+                  {selectedBoard.title}
+                </h2>
+
+                <p className="board-owner">
+                  👤 Curated by{" "}
+                  <strong>
+                    {selectedBoard.owner}
+                  </strong>
+                </p>
+              </div>
+
+              <span className="board-count">
+                {cardData.length} inspiration cards
+              </span>
+            </div>
+
+            {/* Add Card Form */}
+            <NewCardForm
+              onAddCardCallback={handleNewCard}
+            />
+
+            {cardError && (
+              <p className="error-message">{cardError}</p>
+            )}
+
+            {/* Inspiration Cards */}
             <CardList
               cards={cardData}
               handleDeleteCard={handleDeleteCard}
               handleLike={handleLike}
             />
-          </div>
+
+          </section>
         )}
-        {cardError && <p className="error-message">{cardError}</p>}
-        <NewCardForm onAddCardCallback={handleNewCard}></NewCardForm>
+
       </main>
     </div>
-  );
+  </div>
+);
 }
-
 export default App;
+//     <div className="app-shell">
+//       <header className="app-header">
+//         <div className="app-brand">
+//         <div className="app-brand-icon">◎</div>
+//         <div>
+//         <h1> Travel Destination Ideas</h1>
+//           <p className="app-subtitle">
+//             Explore the World — Save Your Travel Dreams
+//           </p>
+//         </div>
+//       </div>
+
+//         <div className="header-actions">
+//         <span className="header-pill">
+//            {selectedBoard
+//             ? `Active: ${selectedBoard.title}`
+//             : "Explore your next adventure"}
+//         </span>
+//       </div>
+      
+//       </header>
+            
+// {/* {/*             
+//       <main>
+        
+//         <div>
+//           {isBoardFormVisible && (
+//             <NewBoardForm onAddBoardCallback={handleNewBoard} />
+//           )}
+//           {boardError && <p className="error-message">{boardError}</p>}
+//         </div>
+//         <button
+//           type="button"
+//           onClick={() => {
+//             setIsBoardFormVisible((prev) => !prev);
+//             setBoardError("");
+//           }}
+//         >
+//           {isBoardFormVisible ? "Hide New Board Form" : "Show New Board Form"}
+//         </button>
+//         {!selectedBoard && <h2>Select a Board from the Board List!</h2>}
+//         <BoardList boards={boardData} onSelectBoard={handleSelectBoard} />
+//         {selectedBoard && (
+//           <div>
+//             <h2>
+//               {selectedBoard.title} — {selectedBoard.owner}
+//             </h2>
+//             <CardList
+//               cards={cardData}
+//               handleDeleteCard={handleDeleteCard}
+//               handleLike={handleLike}
+//             />
+//           </div>
+//         )}
+//         {cardError && <p className="error-message">{cardError}</p>}
+//         <NewCardForm onAddCardCallback={handleNewCard}></NewCardForm>
+//       </main>
+//     </div>
+//   );
+// }
+
+// export default App; */}
+
+//  */}
+
+
+
+//     {/* Main Layout */}
+//     <div className="app-layout">
+
+//       {/* Left Sidebar */}
+//       <aside className="sidebar">
+
+//         {/* New Board Form */}
+//         <section className="panel">
+//           <div className="panel-heading">
+//             <h2>New Board</h2>
+
+//             <button
+//               className="toggle-form-button"
+//               type="button"
+//               onClick={() => {
+//                 setIsBoardFormVisible((prev) => !prev);
+//                 setBoardError("");
+//               }}
+//             >
+//               {isBoardFormVisible ? "Hide Form" : "Show Form"}
+//             </button>
+//           </div>
+
+//           {isBoardFormVisible && (
+//             <NewBoardForm onAddBoardCallback={handleNewBoard} />
+//           )}
+
+//           {boardError && (
+//             <p className="error-message">{boardError}</p>
+//           )}
+//         </section>
+
+//         {/* All Boards */}
+//         <section className="panel">
+//           <BoardList
+//             boards={boardData}
+//             onSelectBoard={handleSelectBoard}
+//           />
+//         </section>
+
+//       </aside>
+
+//       {/* Right Main Content */}
+//       <main className="main-content">
+
+//         {!selectedBoard ? (
+//           <div className="card-list-empty">
+//             <h2>Welcome to Explore the World!</h2>
+//             <p>Select a travel board to see your inspiration cards.</p>
+//           </div>
+//         ) : (
+//           <section className="board">
+
+//             {/* Board Header */}
+//             <div className="board-header">
+//               <div>
+//                 <h2 className="board-title">
+//                   {selectedBoard.title}
+//                 </h2>
+
+//                 <p className="board-owner">
+//                   👤 Curated by{" "}
+//                   <strong>
+//                     {selectedBoard.owner}
+//                   </strong>
+//                 </p>
+//               </div>
+
+//               <span className="board-count">
+//                 {cardData.length} inspiration cards
+//               </span>
+//             </div>
+
+//             {/* Add Card Form */}
+//             <NewCardForm
+//               onAddCardCallback={handleNewCard}
+//             />
+
+//             {cardError && (
+//               <p className="error-message">{cardError}</p>
+//             )}
+
+//             {/* Inspiration Cards */}
+//             <CardList
+//               cards={cardData}
+//               handleDeleteCard={handleDeleteCard}
+//               handleLike={handleLike}
+//             />
+
+//           </section>
+//         )}
+
+//       </main>
+//     </div>
+//   </div>
+// );

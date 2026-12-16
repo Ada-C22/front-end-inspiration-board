@@ -1,17 +1,204 @@
-.travel-card-image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-}
 
 .card-details {
-  display: flex; 
-  flex-direction: column; 
-  gap: 0.75rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 1rem;
   list-style: none;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.card-details:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.travel-card-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--blue-pale);
+}
+
+.travel-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.travel-card-content {
+  padding: 16px;
+}
+
+.travel-card-message {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.travel-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: white;
+  color: #e05270;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.like-button:hover {
+  background: #fff0f3;
+}
+
+.delete-card-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.delete-card-button:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .travel-card-image-container {
+    height: 190px;
+  }
+}
+
+/* .inspiration-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px;
+  background: var(--card-bg);
+  border: 1px solid #f5df70;
+  border-radius: 15px;
+  box-shadow: 0 1px 3px rgba(145, 116, 13, .05);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-id {
+  color: #a77d54;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card-image, .card-image-placeholder {
+  width: 100%;
+  height: 184px;
+  margin-bottom: 16px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.card-image-placeholder {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #b48e72;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #efd56b;
+}
+
+.card-image-placeholder span { font-size: 13px; }
+
+.card-title {
+  margin: 0 0 18px;
+  color: #172033;
+  font-size: 19px;
+  line-height: 1.45;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: auto;
+  border-top: 1px solid #f1e5a5;
+}
+
+.card-action-button, .card-delete-button, .upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 12px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fff;
+  border: 1px solid #cbd5df;
+  border-radius: 9px;
+  transition: background .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.card-action-button:hover, .upload-button:hover {
+  background: #f4faff;
+  border-color: #83c9e9;
+}
+
+.card-like-button {
+  color: #087eb2;
+  background: #f8fdff;
+  border-color: #a9dff4;
+}
+
+.card-delete-button {
+  color: var(--danger);
+  border-color: #f0caca;
+}
+
+.card-delete-button:hover {
+  background: #fff5f5;
+  border-color: #df9d9d;
+}
+
+.card-action-button:active, .card-delete-button:active { transform: translateY(1px); }
+
+.card-like-count {
+  padding: 2px 7px;
+  color: #155b7d;
+  background: #dff3fc;
+  border-radius: 5px;
+}
+
+.card-file-input { display: none; }
+
+@media (max-width: 480px) {
+  .inspiration-card { padding: 14px; }
+  .card-image, .card-image-placeholder { height: 160px; }
+} */
