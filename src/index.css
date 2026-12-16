@@ -1,6 +1,6 @@
 
 /* ------------------------------
-   Global Reset
+  Global Reset
 -------------------------------- */
 
 * {
@@ -10,23 +10,23 @@
 }
 
 /* ------------------------------
-   Global Variables
+  Global Variables
 -------------------------------- */
 
 :root {
   font-family: "Poppins", sans-serif;
 
   color: #2d3436;
-  background-color: #f8f9f7;
+  background-color: #c5ed9d;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --primary-color: #5e28a4;
+  --primary-color: #694e8c;
   --primary-dark: \#1e6157;
-  --background-color: #f8f9f7;
+  --background-color: #7ae2c6;
   --card-background: #ffffff;
   --text-color: #2d3436;
   --secondary-text: #68716e;

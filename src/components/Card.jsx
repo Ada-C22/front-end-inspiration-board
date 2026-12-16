@@ -49,7 +49,7 @@ Card.propTypes = {
   card: PropTypes.shape({
     id: PropTypes.number.isRequired,
     message: PropTypes.string.isRequired,
-    cover_image: PropTypes.img,
+    cover_image: PropTypes.string,
   }).isRequired,
   handleDeleteCard: PropTypes.func.isRequired,
   handleLike: PropTypes.func.isRequired,
