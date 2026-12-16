@@ -1,3 +1,108 @@
+
+/* ------------------------------
+   Global Reset
+-------------------------------- */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ------------------------------
+   Global Variables
+-------------------------------- */
+
+:root {
+  font-family: "Poppins", sans-serif;
+
+  color: #2d3436;
+  background-color: #f8f9f7;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary-color: #5e28a4;
+  --primary-dark: \#1e6157;
+  --background-color: #f8f9f7;
+  --card-background: #ffffff;
+  --text-color: #2d3436;
+  --secondary-text: #68716e;
+  --border-color: #e5eae7;
+}
+
+/* ------------------------------
+  HTML and Body
+-------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* ------------------------------
+  Root Container
+-------------------------------- */
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ------------------------------
+  Headings
+-------------------------------- */
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.3;
+  color: var(--text-color);
+}
+
+/* ------------------------------
+  Links
+-------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ------------------------------
+  Buttons
+-------------------------------- */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ------------------------------
+  Images
+-------------------------------- */
+
+img {
+  max-width: 100%;
+}
+
+/* ------------------------------
+Form Elements
+-------------------------------- */
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 h1 {
   font-size: 2rem;
   color: black;

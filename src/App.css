@@ -1,0 +1,240 @@
+
+/* ------------------------------
+1. Global Styles
+-------------------------------- */
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: "Segoe UI", Arial, sans-serif;
+background-color: #f8f9f7;
+color: #2d3436;
+}
+
+#root {
+min-height: 100vh;
+}
+
+.app {
+width: 100%;
+min-height: 100vh;
+}
+
+/* ------------------------------
+2. Navigation Bar
+-------------------------------- */
+
+.app-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px 50px;
+background-color: white;
+border-bottom: 1px solid #eeeeee;
+}
+
+.app-header h1 {
+font-size: 26px;
+color: #2e5da3;
+}
+
+.nav-links {
+display: flex;
+align-items: center;
+gap: 25px;
+}
+
+.nav-links a {
+text-decoration: none;
+color: #41b2b6;
+font-weight: 500;
+}
+
+/* ------------------------------
+3. Hero Section
+-------------------------------- */
+
+.hero {
+text-align: center;
+padding: 55px 20px;
+background-color: #61acbb;
+}
+
+.hero h2 {
+font-size: 36px;
+margin-bottom: 15px;
+color: #d5b742;
+}
+
+.hero p {
+font-size: 17px;
+color: #596b65;
+margin-bottom: 25px;
+}
+
+/* ------------------------------
+4. Main Content
+-------------------------------- */
+
+.main-content {
+max-width: 1250px;
+margin: 0 auto;
+padding: 35px 30px;
+}
+
+.section-title {
+font-size: 25px;
+margin-bottom: 25px;
+}
+
+/* ------------------------------
+5. Board List
+-------------------------------- */
+
+.board-list {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+gap: 25px;
+margin-bottom: 40px;
+}
+
+.board-card {
+background-color: rgb(139, 139, 215);
+border-radius: 14px;
+overflow: hidden;
+box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+transition: transform 0.2s ease;
+cursor: pointer;
+}
+
+.board-card:hover {
+transform: translateY(-5px);
+}
+
+.board-card img {
+width: 100%;
+height: 180px;
+object-fit: cover;
+}
+
+.board-card h3 {
+padding: 15px;
+font-size: 18px;
+}
+
+/* ------------------------------
+6. Inspiration Cards
+-------------------------------- */
+
+.card-grid {
+columns: 3 250px;
+column-gap: 20px;
+}
+
+.inspiration-card {
+display: inline-block;
+width: 100%;
+margin-bottom: 20px;
+background-color: white;
+border-radius: 14px;
+overflow: hidden;
+box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+break-inside: avoid;
+}
+
+.inspiration-card img {
+display: block;
+width: 100%;
+height: auto;
+object-fit: cover;
+}
+
+.inspiration-card h3 {
+padding: 12px 15px 5px;
+}
+
+.inspiration-card p {
+padding: 0 15px 15px;
+color: #1c1e67;
+}
+
+/* ------------------------------
+7. Buttons
+-------------------------------- */
+
+button {
+background-color: #8e3fa0;
+color: white;
+border: none;
+padding: 11px 20px;
+border-radius: 8px;
+font-size: 15px;
+cursor: pointer;
+transition: background-color 0.2s ease;
+}
+
+button:hover {
+background-color: #1e6157;
+}
+
+/* ------------------------------
+8. Forms
+-------------------------------- */
+
+form {
+display: flex;
+flex-direction: column;
+gap: 15px;
+max-width: 450px;
+margin: 20px 0;
+}
+
+input,
+textarea {
+width: 100%;
+padding: 12px;
+border: 1px solid #d5ded9;
+border-radius: 8px;
+font-size: 15px;
+font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+outline: 2px solid #80b9a9;
+border-color: transparent;
+}
+
+/* ------------------------------
+9. Responsive Design
+-------------------------------- */
+
+@media (max-width: 768px) {
+.app-header {
+    padding: 18px 20px;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hero h2 {
+    font-size: 28px;
+}
+
+.main-content {
+    padding: 25px 18px;
+}
+
+.card-grid {
+    columns: 2 150px;
+}
+}
+
+@media (max-width: 480px) {
+.card-grid {
+    columns: 1;
+}
+}

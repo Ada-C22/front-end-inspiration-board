@@ -5,7 +5,7 @@ import BoardList from "./components/BoardList.jsx";
 import NewBoardForm from "./components/NewBoardForm.jsx";
 import CardList from "./components/CardList.jsx";
 import NewCardForm from "./components/NewCardForm.jsx";
-import axios from "axios";
+// import axios from "axios";
 
 // const baseURL = 'https://task-list-api-4jvy.onrender.com'
 
@@ -173,12 +173,17 @@ function App() {
         />
         <NewCardForm
           onAddCardCallback={(newCard) => {
+            const imageUrl = newCard.image
+      ? URL.createObjectURL(newCard.image)
+      : "";
             setCardData((currentCards) => [
               ...currentCards,
               {
-                ...newCard,
-                id: Date.now(),
-              },
+        id: Date.now(),
+        message: newCard.message,
+        cover_image: imageUrl,
+        like_count: 0,
+      },
             ]);
           }}
         ></NewCardForm>
