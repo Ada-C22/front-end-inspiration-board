@@ -7,14 +7,13 @@ const CardList = ({ cards, handleDeleteCard, handleLike }) => {
     return cards.map((card) => {
       return (
         <Card
-          key={card.id}
-          id={card.id}
+          key={card.card_id}
+          card_id={card.card_id}
           message={card.message}
-          cover_image={card.cover_image}
+          image_url={card.image_url}
+          likes_count={card.likes_count}
           handleDeleteCard={handleDeleteCard}
           handleLike={handleLike}
-          like_count={card.like_count}
-          // likeCount={likeCount}
         />
       );
     });
@@ -25,14 +24,14 @@ const CardList = ({ cards, handleDeleteCard, handleLike }) => {
 CardList.propTypes = {
   cards: PropTypes.arrayOf(
     PropTypes.shape({
-      id: PropTypes.number.isRequired,
+      card_id: PropTypes.number.isRequired,
       message: PropTypes.string.isRequired,
-      cover_image: PropTypes.img,
+      image_url: PropTypes.string,
+      likes_count: PropTypes.number.isRequired,
     }),
   ).isRequired,
   handleDeleteCard: PropTypes.func.isRequired,
   handleLike: PropTypes.func.isRequired,
-  like_count: PropTypes.number,
 };
 
 export default CardList;

@@ -9,26 +9,28 @@ const kNewBoardForm = {
 
 const NewBoardForm = ({ onAddBoardCallback }) => {
   const [newBoard, setNewBoard] = useState(kNewBoardForm);
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (e) => {
     const fieldName = e.target.name;
     const value = e.target.value;
     setNewBoard((oldData) => ({ ...oldData, [fieldName]: value }));
+    if (errorMessage) {
+      setErrorMessage("");
+    }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!newBoard.title) {
+    if (!newBoard.owner.trim() || !newBoard.title.trim()) {
+      setErrorMessage("Please enter a valid title and owner");
       return;
     }
 
+    onAddBoardCallback(newBoard);
     setNewBoard(kNewBoardForm);
-
-    onAddBoardCallback({
-      id: Date.now(),
-      ...newBoard,
-    });
+    setErrorMessage("");
   };
 
   return (
@@ -50,6 +52,7 @@ const NewBoardForm = ({ onAddBoardCallback }) => {
             value={newBoard.owner}
             onChange={handleChange}
           />
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
           <button className="button new-board__submit" type="submit">
             Add Board
           </button>
