@@ -43,13 +43,8 @@ import axios from "axios";
 // };
 
 function App() {
-  //   const VITE_APP_BACKEND_URL = import.meta.env.VITE_APP_BACKEND_URL
-
-  // axios.get(`${VITE_APP_BACKEND_URL}/boards`, {
-  // ...
   const [boardData, setBoardData] = useState(data);
   const [cardData, setCardData] = useState(data);
-  // const [likeCount, setLikeCount] = useState(0);
 
   // const getAllTasks = () => {
   //   return getAllTasksAPI()
@@ -79,7 +74,6 @@ function App() {
   //   }
   //     };
 
-  // DELETE: Delete a task from the database and the screen
   const handleDeleteCard = (id) => {
     // axios
     //   .delete(`${baseURL}/cards/${id}`)
@@ -122,24 +116,6 @@ function App() {
   //     numberOfLikes += 1;
   //   }
   // }
-  // const handleLike = (id) => {
-  //   setCards((prevCards) =>
-  //     prevCards.map((card) =>
-  //       card.card_id === id
-  //         ? { ...card, like_count: card.like_count + 1 }
-  //         : card
-  //     )
-  //   );
-  // };
-
-  // const handleLike = (cardId) => {
-  //   // setLikeCount((prevCount) => prevCount + 1);
-  //   setLikeCount((prevCount) =>
-  //     prevCount.map((card) =>
-  //       card.id === cardId ? { ...cardData, likeCount: cardData.likeCount + 1 } : cardData,
-  //     ),
-  //   );
-  // };
 
   const handleLike = (cardId) => {
     setCardData((previousCards) =>
@@ -169,7 +145,6 @@ function App() {
           cards={cardData}
           handleDeleteCard={handleDeleteCard}
           handleLike={handleLike}
-          // likeCount={likeCount}
         />
         <NewCardForm
           onAddCardCallback={(newCard) => {

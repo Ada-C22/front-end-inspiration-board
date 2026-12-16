@@ -14,7 +14,6 @@ const CardList = ({ cards, handleDeleteCard, handleLike }) => {
           handleDeleteCard={handleDeleteCard}
           handleLike={handleLike}
           like_count={card.like_count}
-          // likeCount={likeCount}
         />
       );
     });
@@ -27,7 +26,7 @@ CardList.propTypes = {
     PropTypes.shape({
       id: PropTypes.number.isRequired,
       message: PropTypes.string.isRequired,
-      cover_image: PropTypes.img,
+      cover_image: PropTypes.string,
     }),
   ).isRequired,
   handleDeleteCard: PropTypes.func.isRequired,

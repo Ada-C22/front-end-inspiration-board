@@ -22,13 +22,11 @@ const Card = ({
   handleDeleteCard,
   handleLike,
   like_count,
-  // likeCount,
 }) => {
   return (
     <li className="card-details">
       <h2>{message}</h2>
       <div className="travel-card">
-        {/* Display uploaded travel image */}
         {cover_image && (
           <img src={cover_image} alt={message} className="travel-card-image" />
         )}
@@ -46,11 +44,9 @@ const Card = ({
 };
 
 Card.propTypes = {
-  card: PropTypes.shape({
-    id: PropTypes.number.isRequired,
-    message: PropTypes.string.isRequired,
-    cover_image: PropTypes.img,
-  }).isRequired,
+  id: PropTypes.number.isRequired,
+  message: PropTypes.string.isRequired,
+  cover_image: PropTypes.string,
   handleDeleteCard: PropTypes.func.isRequired,
   handleLike: PropTypes.func.isRequired,
   like_count: PropTypes.number,
