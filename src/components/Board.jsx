@@ -3,9 +3,15 @@ import "./Board.css";
 
 const Board = ({ board, onSelectBoard }) => {
   return (
-    <li className="board-details" onClick={() => onSelectBoard(board)}>
-      <h2>{board.title}</h2>
-      <p>Created by {board.owner}</p>
+    <li className="board-details">
+      <button
+        type="button"
+        className="board-select-btn"
+        onClick={() => onSelectBoard(board)}
+      >
+        <h2>{board.title}</h2>
+        <p>Created by {board.owner}</p>
+      </button>
     </li>
   );
 };

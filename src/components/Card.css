@@ -6,9 +6,6 @@
   display: block;
 }
 
-
-.travel-card:empty { display: none; }
-
 .card-details {
   display: flex; 
   flex-direction: column; 

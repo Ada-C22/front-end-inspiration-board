@@ -9,6 +9,7 @@ const kNewCardForm = {
 const NewCardForm = ({ onAddCardCallback }) => {
   const [newCard, setNewCard] = useState(kNewCardForm);
   const [preview, setPreview] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   // const [imageFile, setImageFile] = useState(null)
 
   const handleImageChange = (event) => {
@@ -33,6 +34,10 @@ const NewCardForm = ({ onAddCardCallback }) => {
     const fieldName = e.target.name;
     const value = e.target.value;
 
+    if (errorMessage) {
+      setErrorMessage("");
+    }
+
     setNewCard((oldData) => ({
       ...oldData,
       [fieldName]: value,
@@ -44,6 +49,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
 
     const trimmedMessage = newCard.message.trim();
     if (!trimmedMessage) {
+      setErrorMessage("Please enter a valid message");
       return;
     }
 
@@ -58,6 +64,8 @@ const NewCardForm = ({ onAddCardCallback }) => {
     }
     setPreview("");
     // setImageFile(null)
+
+    setErrorMessage("");
 
     e.target.reset();
   };
@@ -96,7 +104,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
               />
             </div>
           )}
-
+          {errorMessage && <p className="error-message">{errorMessage}</p>}
           <button className="button new-card__submit" type="submit">
             Add Card
           </button>

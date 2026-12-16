@@ -3,6 +3,14 @@ import "./CardList.css";
 import Card from "./Card.jsx";
 
 const CardList = ({ cards, handleDeleteCard, handleLike }) => {
+  if (cards.length === 0) {
+    return (
+      <p className="empty-board-message">
+        No cards on this board yet. Add a card using the card form.
+      </p>
+    );
+  }
+
   const getCardList = (cards) => {
     return cards.map((card) => {
       return (

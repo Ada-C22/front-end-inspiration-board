@@ -28,7 +28,10 @@ const NewBoardForm = ({ onAddBoardCallback }) => {
       return;
     }
 
-    onAddBoardCallback(newBoard);
+    onAddBoardCallback({
+      title: newBoard.title.trim(),
+      owner: newBoard.owner.trim(),
+    });
     setNewBoard(kNewBoardForm);
     setErrorMessage("");
   };

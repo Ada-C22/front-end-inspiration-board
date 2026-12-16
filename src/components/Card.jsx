@@ -12,14 +12,17 @@ const Card = ({
   return (
     <li className="card-details">
       <h2>{message}</h2>
-      <div className="travel-card">
-        {image_url && (
+      {image_url && (
+        <div className="travel-card">
           <img src={image_url} alt={message} className="travel-card-image" />
-        )}
-      </div>
+        </div>
+      )}
 
-      <button onClick={() => handleLike(card_id)}>❤️ {likes_count}</button>
+      <button type="button" onClick={() => handleLike(card_id)}>
+        ❤️ {likes_count}
+      </button>
       <button
+        type="button"
         className="cards__item__remove button"
         onClick={() => handleDeleteCard(card_id)}
       >

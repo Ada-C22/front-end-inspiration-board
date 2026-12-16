@@ -5,7 +5,7 @@ import BoardList from "./components/BoardList.jsx";
 import NewBoardForm from "./components/NewBoardForm.jsx";
 import CardList from "./components/CardList.jsx";
 import NewCardForm from "./components/NewCardForm.jsx";
-// import axios from "axios";
+import axios from "axios";
 
 const baseURL = "https://back-end-inspiration-board-s582.onrender.com";
 const presignedLambdaURL = import.meta.env.VITE_PRESIGNED_URL;
@@ -120,6 +120,7 @@ function App() {
         setCardError("");
       })
       .catch((error) => {
+        // console.error(error);
         if (error.response?.status === 400) {
           setCardError("Your input is invalid or missing");
         } else if (error.response?.status === 500) {
@@ -209,27 +210,3 @@ function App() {
 }
 
 export default App;
-
-// const toggleTaskDone = (taskId) => {
-//   const targetTask = tasks.find(task => task.id === taskId)
-//   if (targetTask.isComplete) {
-//   return taskIsNotCompleteApi(taskId)
-//       .then(() => {
-//         setTasks(taskData => {
-//           return taskData.map(task => task.id === taskId ? {...task, isComplete : !task.isComplete } : task)
-//         })
-//       })
-//       }
-//   else {
-//     return taskIsCompleteApi(taskId)
-//     .then(() => {
-//       setTasks(taskData => {
-//         return taskData.map(task => task.id === taskId ? { ...task, isComplete : !task.isComplete } : task)
-//       })
-//     })
-//   }
-//     };
-
-// const taskIsCompleteApi = taskId => {
-//   return axios.patch(`${deployedURL}/tasks/${taskId}/mark_complete`);
-// };
