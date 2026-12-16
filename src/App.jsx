@@ -37,6 +37,7 @@ function App() {
   const [boardData, setBoardData] = useState([]);
   const [cardData, setCardData] = useState([]);
   const [boardError, setBoardError] = useState("");
+  const [isBoardFormVisible, setIsBoardFormVisible] = useState(true);
 
   const getAllBoards = () => {
     return getAllBoardsAPI().then((boards) => {
@@ -101,9 +102,20 @@ function App() {
       </header>
       <main>
         <div>
-          <NewBoardForm onAddBoardCallback={handleNewBoard} />
+          {isBoardFormVisible && (
+            <NewBoardForm onAddBoardCallback={handleNewBoard} />
+          )}
           {boardError && <p className="error-message">{boardError}</p>}
         </div>
+        <button
+          type="button"
+          onClick={() => {
+            setIsBoardFormVisible((prev) => !prev);
+            setBoardError("");
+          }}
+        >
+          {isBoardFormVisible ? "Hide New Board Form" : "Show New Board Form"}
+        </button>
         <BoardList boards={boardData} />
         <CardList
           cards={cardData}
