@@ -122,7 +122,9 @@ function App() {
         );
       })
       .catch((error) => {
-        console.error(`error deleting card ${id}`, error);
+        if (error.response?.status === 404) {
+          setCardError("Card does not exist");
+        } else setCardError("Currently unable to reach the server");
       });
   };
 
