@@ -8,6 +8,7 @@ import NewCardForm from "./components/NewCardForm.jsx";
 import axios from "axios";
 
 const baseURL = "https://back-end-inspiration-board-s582.onrender.com";
+const presignedLambdaURL = import.meta.env.VITE_PRESIGNED_URL;
 
 const getAllBoardsAPI = () => {
   return axios.get(`${baseURL}/boards`).then((response) => response.data);
@@ -33,12 +34,26 @@ const getSelectedBoardApi = (board_id) => {
     .then((response) => response.data);
 };
 
-const createCardApi = (board_id, data) => {
-  return axios
-    .post(`${baseURL}/boards/${board_id}/cards`, { message: data.message })
-    .then((response) => {
-      return convertFromAPI(response.data);
+const createCardApi = async (board_id, data) => {
+  let imageUrl = null;
+  if (data.image) {
+    const presignResponse = await axios.get(presignedLambdaURL, {
+      params: { filename: data.image.name, content_type: data.image.type },
     });
+
+    const uploadUrl = presignResponse.data;
+
+    await axios.put(uploadUrl, data.image, {
+      headers: { "Content-Type": data.image.type },
+    });
+
+    imageUrl = uploadUrl.split("?")[0];
+  }
+  const response = await axios.post(`${baseURL}/boards/${board_id}/cards`, {
+    message: data.message,
+    image_url: imageUrl,
+  });
+  return convertFromAPI(response.data);
 };
 
 const likeCardApi = (cardId) => {
