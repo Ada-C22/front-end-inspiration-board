@@ -8,14 +8,16 @@ const kNewCardForm = {
 
 const NewCardForm = ({ onAddCardCallback }) => {
   const [newCard, setNewCard] = useState(kNewCardForm);
-  const [coverImage, setCoverImage] = useState(null);
   const [preview, setPreview] = useState("");
+  // const [imageFile, setImageFile] = useState(null)
 
   const handleImageChange = (event) => {
     const selectedImage = event.target.files[0];
 
     if (selectedImage) {
-      setCoverImage(selectedImage);
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
       setPreview(URL.createObjectURL(selectedImage));
     }
   };
@@ -37,15 +39,22 @@ const NewCardForm = ({ onAddCardCallback }) => {
       return;
     }
 
+    const trimmedMessage = newCard.message.trim();
+    if (!trimmedMessage) {
+      return;
+    }
+
     onAddCardCallback({
-      id: Date.now(),
-      ...newCard,
-      cover_image: preview,
+      message: trimmedMessage,
+      // image: imageFile
     });
 
     setNewCard(kNewCardForm);
-    setCoverImage(null);
+    if (preview) {
+      URL.revokeObjectURL(preview);
+    }
     setPreview("");
+    // setImageFile(null)
 
     e.target.reset();
   };
@@ -63,6 +72,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
             id="new-card__message"
             value={newCard.message}
             onChange={handleChange}
+            maxLength={40}
           />
 
           <label htmlFor="imageUpload">Upload Image</label>

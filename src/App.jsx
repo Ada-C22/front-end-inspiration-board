@@ -1,5 +1,5 @@
 import "./App.css";
-import data from "./data/sampleData.json";
+// import data from "./data/sampleData.json";
 import { useState, useEffect } from "react";
 import BoardList from "./components/BoardList.jsx";
 import NewBoardForm from "./components/NewBoardForm.jsx";
@@ -9,7 +9,6 @@ import axios from "axios";
 
 const baseURL = "https://back-end-inspiration-board-s582.onrender.com";
 
-// get all boards
 const getAllBoardsAPI = () => {
   return axios.get(`${baseURL}/boards`).then((response) => response.data);
 };
@@ -22,22 +21,39 @@ const convertFromAPI = (boardApi) => {
   return newBoard;
 };
 
-// create a new board
 const createBoardApi = (data) => {
   return axios.post(`${baseURL}/boards`, data).then((result) => {
     return convertFromAPI(result.data);
   });
 };
 
-// const getAllCardsAPI = () => {
-//   return axios.get(`${baseURL}/cards`)
-// }
+const getSelectedBoardApi = (board_id) => {
+  return axios
+    .get(`${baseURL}/boards/${board_id}/cards`)
+    .then((response) => response.data);
+};
+
+const createCardApi = (board_id, data) => {
+  return axios
+    .post(`${baseURL}/boards/${board_id}/cards`, { message: data.message })
+    .then((response) => {
+      return convertFromAPI(response.data);
+    });
+};
+
+const likeCardApi = (cardId) => {
+  return axios
+    .patch(`${baseURL}/cards/${cardId}/like`)
+    .then((response) => response.data);
+};
 
 function App() {
   const [boardData, setBoardData] = useState([]);
-  const [cardData, setCardData] = useState([]);
   const [boardError, setBoardError] = useState("");
   const [isBoardFormVisible, setIsBoardFormVisible] = useState(true);
+  const [selectedBoard, setSelectedBoard] = useState(null);
+  const [cardData, setCardData] = useState([]);
+  const [cardError, setCardError] = useState("");
 
   const getAllBoards = () => {
     return getAllBoardsAPI().then((boards) => {
@@ -61,19 +77,48 @@ function App() {
       });
   };
 
-  // const getAllCards = () => {
-  //   return getAllCardsAPI().then((cards) => {
-  //     const convertedCards = cards.map(convertFromAPI);
-  //     setCardData(convertedCards);
-  //   });
-  // };
+  const handleSelectBoard = (board) => {
+    getSelectedBoardApi(board.board_id)
+      .then((cards) => {
+        setSelectedBoard(board);
+        setCardData(cards);
+        setCardError("");
+      })
+      .catch((error) => {
+        if (error.response?.status === 404) {
+          setCardError("Board not found");
+        } else if (error.response?.status === 500) {
+          setCardError("Unable to load cards for the selected board.");
+        } else setCardError("Currently unable to reach the server");
+        setCardData([]);
+      });
+  };
+
+  const handleNewCard = (data) => {
+    if (!selectedBoard) {
+      setCardError("Please select a board before creating a card.");
+      return;
+    }
+    createCardApi(selectedBoard.board_id, data)
+      .then((newCard) => {
+        setCardData((cardData) => [...cardData, newCard]);
+        setCardError("");
+      })
+      .catch((error) => {
+        if (error.response?.status === 400) {
+          setCardError("Your input is invalid or missing");
+        } else if (error.response?.status === 500) {
+          setCardError("Server error. Please try again");
+        } else setCardError("Currently unable to reach the server");
+      });
+  };
 
   const handleDeleteCard = (id) => {
     axios
       .delete(`${baseURL}/cards/${id}`)
       .then(() => {
         setCardData((previousCards) =>
-          previousCards.filter((card) => card.id !== id),
+          previousCards.filter((card) => card.card_id !== id),
         );
       })
       .catch((error) => {
@@ -82,13 +127,22 @@ function App() {
   };
 
   const handleLike = (cardId) => {
-    setCardData((previousCards) =>
-      previousCards.map((card) =>
-        card.id === cardId
-          ? { ...card, like_count: (card.like_count || 0) + 1 }
-          : card,
-      ),
-    );
+    likeCardApi(cardId)
+      .then((updatedCard) => {
+        setCardData((previousCards) =>
+          previousCards.map((card) =>
+            card.card_id === cardId ? updatedCard : card,
+          ),
+        );
+        setCardError("");
+      })
+      .catch((error) => {
+        if (error.response?.status === 404) {
+          setCardError("Card not found");
+        } else if (error.response?.status === 500) {
+          setCardError("Server error. Please try again");
+        } else setCardError("Currently unable to reach the server");
+      });
   };
 
   useEffect(() => {
@@ -116,23 +170,22 @@ function App() {
         >
           {isBoardFormVisible ? "Hide New Board Form" : "Show New Board Form"}
         </button>
-        <BoardList boards={boardData} />
-        <CardList
-          cards={cardData}
-          handleDeleteCard={handleDeleteCard}
-          handleLike={handleLike}
-        />
-        <NewCardForm
-          onAddCardCallback={(newCard) => {
-            setCardData((currentCards) => [
-              ...currentCards,
-              {
-                ...newCard,
-                id: Date.now(),
-              },
-            ]);
-          }}
-        ></NewCardForm>
+        {!selectedBoard && <h2>Select a Board from the Board List!</h2>}
+        <BoardList boards={boardData} onSelectBoard={handleSelectBoard} />
+        {selectedBoard && (
+          <div>
+            <h2>
+              {selectedBoard.title} — {selectedBoard.owner}
+            </h2>
+            <CardList
+              cards={cardData}
+              handleDeleteCard={handleDeleteCard}
+              handleLike={handleLike}
+            />
+          </div>
+        )}
+        {cardError && <p className="error-message">{cardError}</p>}
+        <NewCardForm onAddCardCallback={handleNewCard}></NewCardForm>
       </main>
     </div>
   );

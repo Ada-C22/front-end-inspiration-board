@@ -2,15 +2,14 @@ import PropTypes from "prop-types";
 import "./BoardList.css";
 import Board from "./Board.jsx";
 
-const BoardList = ({ boards }) => {
+const BoardList = ({ boards, onSelectBoard }) => {
   const getBoardList = (boards) => {
     return boards.map((board) => {
       return (
         <Board
           key={board.board_id}
-          board_id={board.board_id}
-          title={board.title}
-          owner={board.owner}
+          board={board}
+          onSelectBoard={onSelectBoard}
         />
       );
     });
@@ -26,6 +25,7 @@ BoardList.propTypes = {
       owner: PropTypes.string.isRequired,
     }),
   ).isRequired,
+  onSelectBoard: PropTypes.func.isRequired,
 };
 
 export default BoardList;
