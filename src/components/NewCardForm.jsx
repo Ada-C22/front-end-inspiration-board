@@ -10,7 +10,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
   const [newCard, setNewCard] = useState(kNewCardForm);
   const [preview, setPreview] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  // const [imageFile, setImageFile] = useState(null)
+  const [imageFile, setImageFile] = useState(null);
 
   const handleImageChange = (event) => {
     const selectedImage = event.target.files[0];
@@ -20,13 +20,13 @@ const NewCardForm = ({ onAddCardCallback }) => {
         URL.revokeObjectURL(preview);
       }
       setPreview(URL.createObjectURL(selectedImage));
-      // setImageFile(selectedImage);
+      setImageFile(selectedImage);
     } else {
       if (preview) {
         URL.revokeObjectURL(preview);
       }
       setPreview("");
-      // setImageFile(null);
+      setImageFile(null);
     }
   };
 
@@ -55,7 +55,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
 
     onAddCardCallback({
       message: trimmedMessage,
-      // image: imageFile
+      image: imageFile,
     });
 
     setNewCard(kNewCardForm);
