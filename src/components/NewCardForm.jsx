@@ -19,6 +19,13 @@ const NewCardForm = ({ onAddCardCallback }) => {
         URL.revokeObjectURL(preview);
       }
       setPreview(URL.createObjectURL(selectedImage));
+      // setImageFile(selectedImage);
+    } else {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+      setPreview("");
+      // setImageFile(null);
     }
   };
 
@@ -34,10 +41,6 @@ const NewCardForm = ({ onAddCardCallback }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    if (!newCard.message) {
-      return;
-    }
 
     const trimmedMessage = newCard.message.trim();
     if (!trimmedMessage) {
