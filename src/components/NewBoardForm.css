@@ -34,7 +34,7 @@
 
 .new-board-input:focus {
   outline: none;
-  border-color: #35a9d8;
+  border-color: #597884;
   box-shadow: 0 0 0 3px rgba(53, 169, 216, .13);
 }
 
@@ -44,7 +44,7 @@
   color: #fff;
   font-size: 15px;
   font-weight: 750;
-  background: #078ac5;
+  background: #5e7b88;
   border: 1px solid #078ac5;
   border-radius: 10px;
   cursor: pointer;
@@ -52,11 +52,11 @@
 }
 
 .new-board-submit:hover {
-  background: #0677a9;
+  background: #729eb1;
 }
 
 .form-error {
   margin: 0;
-  color: #c03939;
-  font-size: 13px;
+  color: #df0e0e;
+  font-size: 15px;
 }

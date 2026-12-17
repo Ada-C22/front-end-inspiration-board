@@ -55,7 +55,7 @@ const NewBoardForm = ({ onAddBoardCallback }) => {
       </div>
 
       <div className="new-board-field">
-        <label htmlFor="new-board-owner">Owner name</label>
+        <label htmlFor="new-board-owner">Board Owner</label>
 
         <input
           className="new-board-input"
