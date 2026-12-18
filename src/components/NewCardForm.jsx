@@ -96,7 +96,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
 
       <div className="image-upload-section">
         <label htmlFor="imageUpload" className="upload-button">
-          📷 Choose Travel Image
+          📷 Choose Travel Image (jpeg, jpg only)
         </label>
 
         <input

@@ -6,7 +6,7 @@ import CardList from "./components/CardList.jsx";
 import NewCardForm from "./components/NewCardForm.jsx";
 import axios from "axios";
 
-const baseURL = "https://back-end-inspiration-board-s582.onrender.com";
+const baseURL = import.meta.env.VITE_BACKEND_URL;
 const presignedLambdaURL = import.meta.env.VITE_PRESIGNED_URL;
 
 const getAllBoardsAPI = () => {
@@ -22,12 +22,18 @@ const convertFromAPI = (boardApi) => {
 };
 
 const createBoardApi = (data) => {
-  return axios.post(`${baseURL}/boards`, data).then((result) => {
-    return convertFromAPI(result.data);
+  return axios.post(`${baseURL}/boards`, data).then((response) => {
+    return convertFromAPI(response.data);
   });
 };
 
 const getSelectedBoardApi = (board_id) => {
+  return axios
+    .get(`${baseURL}/boards/${board_id}`)
+    .then((response) => response.data);
+};
+
+const getSelectedBoardCardsApi = (board_id) => {
   return axios
     .get(`${baseURL}/boards/${board_id}/cards`)
     .then((response) => response.data);
@@ -91,19 +97,29 @@ function App() {
       });
   };
 
-  const handleSelectBoard = (board) => {
-    getSelectedBoardApi(board.board_id)
-      .then((cards) => {
+  const getSelectedBoardCards = (board) => {
+    Promise.all([
+      getSelectedBoardApi(board.board_id),
+      getSelectedBoardCardsApi(board.board_id),
+    ])
+      .then(([board, cards]) => {
         setSelectedBoard(board);
         setCardData(cards);
+        setBoardError("");
         setCardError("");
       })
       .catch((error) => {
         if (error.response?.status === 404) {
+          setBoardError("Board not found");
           setCardError("Board not found");
         } else if (error.response?.status === 500) {
+          setBoardError("Unable to load the selected board.");
           setCardError("Unable to load cards for the selected board.");
-        } else setCardError("Currently unable to reach the server");
+        } else {
+          setBoardError("Currently unable to reach the server");
+          setCardError("Currently unable to reach the server");
+        }
+        setSelectedBoard(null);
         setCardData([]);
       });
   };
@@ -221,7 +237,7 @@ function App() {
           <section className="panel">
             <BoardList
               boards={boardData}
-              onSelectBoard={handleSelectBoard}
+              onSelectBoard={getSelectedBoardCards}
               selectedBoard={selectedBoard}
             />
           </section>
