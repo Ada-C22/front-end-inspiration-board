@@ -9,7 +9,7 @@ vi.mock("axios");
 
 describe("App component", () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
   });
 
   it("loads and displays boards on initial render", async () => {
@@ -170,5 +170,65 @@ describe("App component", () => {
     await waitFor(() =>
       expect(screen.queryByText("Visit Kyoto")).not.toBeInTheDocument(),
     );
+  });
+
+  it("sorts cards by ID, alphabetically, and by number of likes", async () => {
+    const user = userEvent.setup();
+
+    const mockBoard = {
+      board_id: 1,
+      title: "Dream Trips",
+      owner: "Angelyn",
+    };
+
+    const mockCards = [
+      { card_id: 2, message: "Zebra", likes_count: 1, image_url: null },
+      { card_id: 1, message: "Apple", likes_count: 3, image_url: null },
+      { card_id: 3, message: "Mango", likes_count: 5, image_url: null },
+    ];
+
+    axios.get.mockImplementation((url) => {
+      if (url.endsWith("/boards")) {
+        return Promise.resolve({ data: [mockBoard] });
+      }
+      if (url.endsWith(`/boards/${mockBoard.board_id}`)) {
+        return Promise.resolve({ data: mockBoard });
+      }
+      if (url.endsWith(`/boards/${mockBoard.board_id}/cards`)) {
+        return Promise.resolve({ data: mockCards });
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`));
+    });
+
+    render(<App />);
+
+    const boardButton = await screen.findByText("Dream Trips");
+    await user.click(boardButton);
+
+    const initialCards = await screen.findAllByText(/Apple|Mango|Zebra/);
+    expect(initialCards.map((el) => el.textContent)).toEqual([
+      "Apple",
+      "Zebra",
+      "Mango",
+    ]);
+
+    const sortSelect = screen.getByRole("combobox");
+    await user.selectOptions(sortSelect, "alphabetical");
+
+    const alphaCards = screen.getAllByText(/Apple|Mango|Zebra/);
+    expect(alphaCards.map((el) => el.textContent)).toEqual([
+      "Apple",
+      "Mango",
+      "Zebra",
+    ]);
+
+    await user.selectOptions(sortSelect, "likes_count");
+
+    const likedCards = screen.getAllByText(/Apple|Mango|Zebra/);
+    expect(likedCards.map((el) => el.textContent)).toEqual([
+      "Mango",
+      "Apple",
+      "Zebra",
+    ]);
   });
 });
