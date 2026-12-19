@@ -32,13 +32,15 @@ const NewCardForm = ({ onAddCardCallback }) => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
+    if (name === "message" && value.length > 40) {
+      setErrorMessage("Message has to be 40 characters or less");
+    } else {
+      setErrorMessage("");
+    }
     setNewCard((oldData) => ({
       ...oldData,
       [name]: value,
     }));
-
-    setErrorMessage("");
   };
 
   const handleRemoveImage = () => {
@@ -56,6 +58,9 @@ const NewCardForm = ({ onAddCardCallback }) => {
 
     if (!trimmedMessage) {
       setErrorMessage("Please enter a travel destination or message.");
+      return;
+    } else if (trimmedMessage.length > 40) {
+      setErrorMessage("Message has to be 40 characters or less.");
       return;
     }
 
@@ -84,7 +89,6 @@ const NewCardForm = ({ onAddCardCallback }) => {
           placeholder="Where would you love to travel?"
           value={newCard.message}
           onChange={handleChange}
-          maxLength={40}
         />
 
         <button className="new-card-submit" type="submit">
