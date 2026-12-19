@@ -74,6 +74,7 @@ function App() {
   const [selectedBoard, setSelectedBoard] = useState(null);
   const [cardData, setCardData] = useState([]);
   const [cardError, setCardError] = useState("");
+  const [sortBy, setSortBy] = useState("card_id");
 
   const getAllBoards = () => {
     return getAllBoardsAPI().then((boards) => {
@@ -177,6 +178,20 @@ function App() {
       });
   };
 
+  const handleSortBy = (e) => {
+    setSortBy(e.target.value);
+  };
+
+  const sortedCards = [...cardData].sort((a, b) => {
+    if (sortBy === "card_id") {
+      return a.card_id - b.card_id;
+    } else if (sortBy === "alphabetical") {
+      return a.message.localeCompare(b.message);
+    } else {
+      return b.likes_count - a.likes_count;
+    }
+  });
+
   useEffect(() => {
     getAllBoards();
   }, []);
@@ -272,9 +287,15 @@ function App() {
 
               {cardError && <p className="error-message">{cardError}</p>}
 
+              <select value={sortBy} onChange={handleSortBy}>
+                <option value="card_id">Sort by ID</option>
+                <option value="alphabetical">Sort by Alphabetical order</option>
+                <option value="likes_count">Sort by No. of likes</option>
+              </select>
+
               {/* Inspiration Cards */}
               <CardList
-                cards={cardData}
+                cards={sortedCards}
                 handleDeleteCard={handleDeleteCard}
                 handleLike={handleLike}
               />
