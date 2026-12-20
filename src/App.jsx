@@ -75,7 +75,11 @@ function App() {
   const [cardData, setCardData] = useState([]);
   const [cardError, setCardError] = useState("");
   const [sortBy, setSortBy] = useState("card_id");
+  const [theme, setTheme] = useState("ocean");
 
+  const handleThemeChange = (selectedTheme) => {
+  setTheme(selectedTheme);
+};
   const getAllBoards = () => {
     return getAllBoardsAPI().then((boards) => {
       const convertedBoards = boards.map(convertFromAPI);
@@ -197,7 +201,7 @@ function App() {
   }, []);
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-theme={theme}>
       {/* Header */}
       <header className="app-header">
         <div className="app-brand">
@@ -219,6 +223,71 @@ function App() {
           </span>
         </div>
       </header>
+        
+  {/* Travel Theme Palette */}
+  <section className="theme-section">
+    <div className="theme-title">
+      <span>✦</span>
+      <div>
+        <h3>Choose Your Travel Mood</h3>
+        <p>Pick a color palette for your next adventure</p>
+      </div>
+    </div>
+
+    <div className="theme-palette">
+
+      <button
+        className={`palette-btn bali ${theme === "bali" ? "active" : ""}`}
+        onClick={() => handleThemeChange("bali")}
+      >
+        <span className="palette-dots">
+          <i></i><i></i><i></i>
+        </span>
+        🌴 Bali
+      </button>
+
+      <button
+        className={`palette-btn sakura ${theme === "sakura" ? "active" : ""}`}
+        onClick={() => handleThemeChange("sakura")}
+      >
+        <span className="palette-dots">
+          <i></i><i></i><i></i>
+        </span>
+        🌸 Sakura
+      </button>
+
+      <button
+        className={`palette-btn ocean ${theme === "ocean" ? "active" : ""}`}
+        onClick={() => handleThemeChange("ocean")}
+      >
+        <span className="palette-dots">
+          <i></i><i></i><i></i>
+        </span>
+        🌊 Ocean
+      </button>
+
+      <button
+        className={`palette-btn desert ${theme === "desert" ? "active" : ""}`}
+        onClick={() => handleThemeChange("desert")}
+      >
+        <span className="palette-dots">
+          <i></i><i></i><i></i>
+        </span>
+        ☀️ Desert
+      </button>
+
+      <button
+        className={`palette-btn forest ${theme === "forest" ? "active" : ""}`}
+        onClick={() => handleThemeChange("forest")}
+      >
+        <span className="palette-dots">
+          <i></i><i></i><i></i>
+        </span>
+        🌿 Forest
+      </button>
+
+    </div>
+  </section>
 
       {/* Main Layout */}
       <div className="app-layout">
