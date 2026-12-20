@@ -2,7 +2,21 @@
 .app-shell {
   min-height: 100vh;
   padding: 22px 20px 36px;
-  background:rgb(88, 134, 151);
+   /* Travel background image */
+  background-image:
+    linear-gradient(
+      rgba(244, 240, 229, 0.65),
+      rgba(244, 240, 229, 0.75)
+    ),
+    url("/images/travel-background.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  color: var(--text);
+  transition: background 0.3s ease;
 }
 
 .app-header {
@@ -13,7 +27,7 @@
   gap: 24px;
   padding: 18px 30px;
   margin-bottom: 24px;
-  color: #f8fafc;
+  color: #91a7bc;
   background: var(--navy);
   border-radius: 16px;
   box-shadow: 0 2px 5px rgba(15, 23, 42, .08);

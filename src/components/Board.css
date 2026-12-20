@@ -58,9 +58,11 @@
   font-size: 13px;
 }
 
-
-/* .board {
-  width: 100%;
+.board {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  border-radius: 20px;
+  padding: 20px;
 }
 
 .board-header {
@@ -106,5 +108,3 @@
 @media (max-width: 560px) {
   .board-header { flex-direction: column; }
 }
-
- */
