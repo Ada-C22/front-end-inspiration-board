@@ -209,7 +209,7 @@ function App() {
           <div>
             <h1>Travel Inspiration Board</h1>
             <p className="app-subtitle">
-              Explore the World — Save Your Travel Dreams
+              Explore the World — Save Your Travel Dreams & Collect Memories!
             </p>
           </div>
         </div>
