@@ -1,0 +1,49 @@
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+  align-items: start;
+}
+
+.empty-board-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 32px;
+  text-align: center;
+  background: white;
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  color: var(--muted);
+}
+
+.empty-board-icon {
+  margin-bottom: 12px;
+  font-size: 2.5rem;
+}
+
+.empty-board-message h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.2rem;
+}
+
+.empty-board-message p {
+  max-width: 400px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .card-list {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

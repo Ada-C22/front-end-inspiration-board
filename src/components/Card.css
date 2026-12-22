@@ -1,0 +1,95 @@
+.card {
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.10);
+}
+
+.card-details {
+  list-style: none;
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-details:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.travel-card-image-container {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--blue-pale);
+}
+
+.travel-card-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.travel-card-content {
+  padding: 16px;
+}
+
+.travel-card-message {
+  margin: 0 0 16px;
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.travel-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: white;
+  color: #e05270;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.like-button:hover {
+  background: #fff0f3;
+}
+
+.delete-card-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.delete-card-button:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .travel-card-image-container {
+    height: 190px;
+  }
+}
+

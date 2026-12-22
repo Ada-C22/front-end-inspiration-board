@@ -1,0 +1,62 @@
+
+.new-board-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.new-board-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.new-board-field label {
+  color: #354154;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.new-board-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  color: #202b3d;
+  background: #fff;
+  border: 1px solid #cbd5df;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.new-board-input::placeholder {
+  color: #a0a7b0;
+}
+
+.new-board-input:focus {
+  outline: none;
+  border-color: #597884;
+  box-shadow: 0 0 0 3px rgba(53, 169, 216, .13);
+}
+
+.new-board-submit {
+  min-height: 50px;
+  padding: 0 18px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+  background: #5e7b88;
+  border: 1px solid #078ac5;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.new-board-submit:hover {
+  background: #729eb1;
+}
+
+.form-error {
+  margin: 0;
+  color: #df0e0e;
+  font-size: 15px;
+}

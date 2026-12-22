@@ -1,0 +1,116 @@
+
+.board-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.board-list-heading h2 {
+  margin: 0;
+  color: #202b3d;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.board-list-count {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  color: #596579;
+  font-size: 13px;
+  font-weight: 700;
+  background: #eef2f6;
+  border-radius: 18px;
+}
+
+.board-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 14px 17px;
+  color: #263246;
+  text-align: left;
+  background: #fbfcfd;
+  border: 1px solid #dce3e9;
+  border-radius: 11px;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.board-list-item:hover {
+  background: #f7fbfe;
+  border-color: #9bcfe5;
+}
+
+.board-list-item.active {
+  background: #f0f9ff;
+  border: 2px solid #36b3e4;
+  padding: 13px 16px;
+}
+
+.board-list-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.board-list-title {
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.board-list-selected {
+  color: #078ac5;
+  font-size: 18px;
+}
+
+.board-list-owner {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+  color: #7b8795;
+  font-size: 13px;
+}
+
+.board-list-empty {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.board-list-container {
+  width: 100%;
+}
+
+.board-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.board-list-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.board-list-empty {
+  color: #788596;
+  text-align: center;
+  padding: 20px;
+}
