@@ -26,7 +26,6 @@ The frontend is built using **React, Vite, JavaScript, and CSS**, with Axios for
 ### 🎨 User Interface & Experience
 - **Travel-Themed Design:** Enjoy an aesthetic interface inspired by destinations around the world.
 - **Customizable Color Palettes:** Switch between different color palettes to personalize the application.
-- **Light and Dark Themes:** Toggle between light and dark viewing experiences.
 - **Responsive Design:** Enjoy a user-friendly layout across different screen sizes.
 
 ## 🔄 Application Data Flow
