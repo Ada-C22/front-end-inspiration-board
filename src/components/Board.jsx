@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import "./Board.css";
 
-const Board = ({ board, onSelectBoard, isSelected = false }) => {
+const Board = ({ board, onSelectBoard, isSelected = false, onDeleteBoard }) => {
   return (
     <li className="board-details">
       <button
@@ -20,6 +20,18 @@ const Board = ({ board, onSelectBoard, isSelected = false }) => {
           Owner: {board.owner}
         </p>
       </button>
+      <button
+        type="button"
+        className="delete-board-btn"
+        onClick={(event) => {
+          event.stopPropagation();
+          onDeleteBoard(board.board_id);
+        }}
+        aria-label={`Delete ${board.title} board`}
+        title="Delete board"
+      >
+        🗑️
+      </button>
     </li>
   );
 };
@@ -32,6 +44,7 @@ Board.propTypes = {
   }).isRequired,
   onSelectBoard: PropTypes.func.isRequired,
   isSelected: PropTypes.bool,
+  onDeleteBoard: PropTypes.func.isRequired,
 };
 
 export default Board;

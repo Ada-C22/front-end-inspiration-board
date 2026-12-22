@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import "./BoardList.css";
 import Board from "./Board.jsx";
 
-const BoardList = ({ boards, onSelectBoard, selectedBoard }) => {
+const BoardList = ({ boards, onSelectBoard, selectedBoard, onDeleteBoard }) => {
   const getBoardList = () => {
     return boards.map((board) => (
       <Board
@@ -12,6 +12,7 @@ const BoardList = ({ boards, onSelectBoard, selectedBoard }) => {
         isSelected={
           selectedBoard?.board_id === board.board_id
         }
+        onDeleteBoard={onDeleteBoard}
       />
     ));
   };
@@ -39,6 +40,7 @@ const BoardList = ({ boards, onSelectBoard, selectedBoard }) => {
   ).isRequired,
   onSelectBoard: PropTypes.func.isRequired,
   selectedBoard: PropTypes.object,
+  onDeleteBoard: PropTypes.func.isRequired,
   };
 
 export default BoardList;

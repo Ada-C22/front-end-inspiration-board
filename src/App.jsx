@@ -102,6 +102,36 @@ function App() {
       });
   };
 
+  const handleDeleteBoard = async (boardId) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this travel board?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    await axios.delete(
+      `${import.meta.env.VITE_BACKEND_URL}/boards/${boardId}`
+    );
+
+    // Remove only the selected board from frontend state
+    setBoardData((previousBoards) =>
+      previousBoards.filter(
+        (board) => board.board_id !== boardId
+      )
+    );
+
+    // Clear selection if the deleted board was selected
+    if (selectedBoard?.board_id === boardId) {
+      setSelectedBoard(null);
+    }
+
+  } catch (error) {
+    console.error("Error deleting board:", error);
+    alert("Unable to delete board. Please try again.");
+  }
+};
+
   const getSelectedBoardCards = (board) => {
     Promise.all([
       getSelectedBoardApi(board.board_id),
@@ -323,6 +353,7 @@ function App() {
               boards={boardData}
               onSelectBoard={getSelectedBoardCards}
               selectedBoard={selectedBoard}
+              onDeleteBoard={handleDeleteBoard}
             />
           </section>
         </aside>
