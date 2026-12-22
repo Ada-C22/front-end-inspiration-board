@@ -1,6 +1,6 @@
 # 🌍 Explore the World – Travel Inspiration Board
 
-**Discover places. Save inspiration. Plan your next adventure.**
+**Discover places. ** Save inspiration. ** Plan your next adventure. ****
 
 ## 📌 Project Overview
 
@@ -125,4 +125,5 @@ The frontend communicates with the deployed Flask API through environment-based 
 - Youn
 - Cady
 
-**Explore the World – Your next adventure starts with inspiration! ** 🌎**
+**Explore the World – Your next adventure starts with inspiration! ** ** ** 🌎**
+
