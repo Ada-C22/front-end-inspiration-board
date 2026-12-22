@@ -1,6 +1,6 @@
 # 🌍 Explore the World – Travel Inspiration Board
 
-**Discover places. ** Save inspiration. ** Plan your next adventure. ****
+**Discover places.** Save inspiration. **Plan your next adventure.**
 
 ## 📌 Project Overview
 
@@ -13,17 +13,20 @@ The frontend is built using **React, Vite, JavaScript, and CSS**, with Axios for
 ## ✨ Features
 
 ### 📍 Board Management
+
 - **Create Travel Boards:** Create personalized boards using a title and owner's name.
 - **View Travel Boards:** Browse and select existing travel inspiration boards.
 - **Delete Boards:** Remove specific boards that are no longer needed.
 
 ### 🖼️ Travel Inspiration Cards
+
 - **Add Travel Cards:** Add travel messages and destination inspiration to selected boards.
 - **Display Images:** Showcase destination images on travel inspiration cards.
 - **Like Cards:** Like favorite travel inspiration cards.
 - **Delete Cards:** Remove individual cards from a board.
 
 ### 🎨 User Interface & Experience
+
 - **Travel-Themed Design:** Enjoy an aesthetic interface inspired by destinations around the world.
 - **Customizable Color Palettes:** Switch between different color palettes to personalize the application.
 - **Responsive Design:** Enjoy a user-friendly layout across different screen sizes.
@@ -110,20 +113,21 @@ This approach separates image storage from application data and allows images to
 
 The application is designed to support independent frontend and backend deployment.
 
-- **Frontend:** https://front-end-inspiration-board.amplify.app/
-- **Backend API:** https://d2jm5n1twpx8hy.cloudfront.net/boards
+- **Frontend:** <https://front-end-inspiration-board.amplify.app/>
+- **Backend API:** <https://d2jm5n1twpx8hy.cloudfront.net/boards>
 
 The frontend communicates with the deployed Flask API through environment-based configuration.
 
 ## 👩‍💻 Development Team
 
-**Frontend Developers**
-- Divya Palusa
+### Frontend Developers
+
 - Angelyn
+- Divya
 
-**Backend Developers**
-- Youn
+### Backend Developers
+
 - Cady
+- Youn
 
-**Explore the World – Your next adventure starts with inspiration! ** ** ** 🌎**
-
+Explore the World – Your next adventure starts with inspiration! 🌎
