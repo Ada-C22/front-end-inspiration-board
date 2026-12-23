@@ -4,10 +4,10 @@ import CardList from './CardList.jsx';
 import NewCardForm from './NewCardForm.jsx';
 import './Cards.css';
 
-const kBaseUrl = 'http://localhost:5000'; 
+const kBaseUrl = import.meta.env.VITE_APP_BACKEND_URL;
 
 // TEMPORARY: true = fake cards, no back end. Set to False if needed
-const USE_TEMP_CARDS = true;
+const USE_TEMP_CARDS = false;
 
 const tempCards = [
   { id: 1, message: "You're like a cup of tea: green!", likes_count: 3 },
@@ -16,16 +16,18 @@ const tempCards = [
 ];
 
 const CardsSection = ({ selectedBoard }) => {
-  //Fake cards or with an empty list
+  console.log('Selected board:', selectedBoard);
+  console.log('Board ID:', selectedBoard.board_id);
+
   const [cards, setCards] = useState(USE_TEMP_CARDS ? tempCards : []);
 
   // Load cards each time a different board is selected
   useEffect(() => {
     if (USE_TEMP_CARDS) return; 
-    axios.get(`${kBaseUrl}/boards/${selectedBoard.id}/cards`)
+    axios.get(`${kBaseUrl}/boards/${selectedBoard.board_id}/cards`)
       .then((response) => setCards(response.data))
       .catch((error) => console.log(error));
-  }, [selectedBoard.id]);
+  }, [selectedBoard.board_id]);
 
   // Create a card, then add it to the list
   const addCard = (cardData) => {
@@ -34,7 +36,7 @@ const CardsSection = ({ selectedBoard }) => {
       setCards([...cards, { id: Date.now(), likes_count: 0, ...cardData }]);
       return;
     }
-    axios.post(`${kBaseUrl}/boards/${selectedBoard.id}/cards`, cardData)
+    axios.post(`${kBaseUrl}/boards/${selectedBoard.board_id}/cards`, cardData)
       .then((response) => setCards([...cards, response.data]))
       .catch((error) => console.log(error));
   };
