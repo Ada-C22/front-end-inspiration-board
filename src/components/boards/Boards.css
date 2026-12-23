@@ -1,0 +1,175 @@
+/* Boards layout */
+
+.boards-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 30px;
+}
+
+/* Board columns */
+
+.boards-column,
+.selected-board,
+.board-form-column {
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.boards-section h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+/* Board list */
+
+.board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Individual board */
+
+.board-item {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+  color: #333333;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.board-item h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.board-item p {
+  font-size: 14px;
+  margin: 0;
+  color: #666666;
+}
+
+.board-item:hover {
+  background-color: #eeeeee;
+}
+
+.board-item.selected {
+  background-color: #e1eae3;
+  border-color: #849c88;
+}
+
+/* Selected board */
+
+.selected-board-info {
+  background-color: #e1eae3;
+  padding: 20px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.selected-board-info h3 {
+  margin-bottom: 10px;
+}
+
+.selected-board-info p {
+  margin-bottom: 0;
+}
+
+/* New board form */
+
+.board-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.board-form label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.board-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333333;
+}
+
+.board-form input:focus {
+  outline: 2px solid #849c88;
+}
+
+.board-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  background-color: #56735d;
+  color: white;
+}
+
+.board-form button:hover {
+  background-color: #435c49;
+}
+
+/* Hide and show form button */
+
+.toggle-board-form-button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333333;
+}
+
+.toggle-board-form-button:hover {
+  background-color: #f0f0f0;
+}
+
+/* Validation error */
+
+.board-error {
+  color: #c62828;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+  .boards-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Board search */
+
+.board-search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  background-color: white;
+  color: #333333;
+}
+
+.board-search:focus {
+  outline: 2px solid #849c88;
+}
+
+.no-boards-message {
+  color: #666666;
+  font-size: 14px;
+}
