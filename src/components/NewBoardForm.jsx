@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 import "./NewBoardForm.css";
 
 const kNewBoardForm = {
@@ -25,14 +24,17 @@ const NewBoardForm = ({ onAddBoardCallback }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    if (!newBoard.title.trim() || !newBoard.owner.trim()) {
+    const trimmedTitle = newBoard.title.trim();
+    const trimmedOwner = newBoard.owner.trim();
+
+    if (!trimmedTitle || !trimmedOwner) {
       setErrorMessage("Please enter both a board title and owner.");
       return;
     }
 
     onAddBoardCallback({
-      title: newBoard.title.trim(),
-      owner: newBoard.owner.trim(),
+      title: trimmedTitle,
+      owner: trimmedOwner,
     });
 
     setNewBoard(kNewBoardForm);
@@ -51,6 +53,7 @@ const NewBoardForm = ({ onAddBoardCallback }) => {
           placeholder="e.g. Japan Travel 2027"
           value={newBoard.title}
           onChange={handleChange}
+          aria-required="true"
         />
       </div>
 
@@ -64,20 +67,21 @@ const NewBoardForm = ({ onAddBoardCallback }) => {
           placeholder="Enter your name"
           value={newBoard.owner}
           onChange={handleChange}
+          aria-required="true"
         />
       </div>
 
-      {errorMessage && <p className="form-error">{errorMessage}</p>}
+      {errorMessage && (
+        <p className="error-message" role="alert">
+          {errorMessage}
+        </p>
+      )}
 
       <button className="new-board-submit" type="submit">
         + Create Board
       </button>
     </form>
   );
-};
-
-NewBoardForm.propTypes = {
-  onAddBoardCallback: PropTypes.func.isRequired,
 };
 
 export default NewBoardForm;

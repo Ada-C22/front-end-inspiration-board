@@ -1,6 +1,4 @@
-
 .board-details {
-  list-style: none;
   width: 100%;
   position: relative;
 }
@@ -15,9 +13,8 @@
   text-align: left;
   color: #263246;
   background: #fbfcfd;
-  border: 1px solid #dce3e9;
+  border: 1px solid var(--border);
   border-radius: 11px;
-  cursor: pointer;
   transition: all 0.2s ease;
 }
 
@@ -38,16 +35,16 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  width: 100%;
 }
 
-.board-title-row h3 {
-  margin: 0;
+.board-title-text {
   font-size: 16px;
   font-weight: 750;
 }
 
 .board-checkmark {
-  color: #078ac5;
+  color: var(--blue);
   font-size: 20px;
   font-weight: bold;
 }
@@ -83,14 +80,11 @@
   color: #111b2d;
   font-size: clamp(23px, 2.4vw, 29px);
   font-weight: 800;
-  letter-spacing: -.8px;
+  letter-spacing: -0.8px;
 }
 
-.board-owner {
-  display: flex;
-  align-items: center;
+.board-header .board-owner {
   gap: 8px;
-  margin: 0;
   color: var(--muted);
   font-size: 16px;
 }
@@ -135,8 +129,6 @@
   border-radius: 50%;
 
   font-size: 15px;
-  cursor: pointer;
-
   transition: all 0.25s ease;
 }
 
@@ -148,7 +140,7 @@
 }
 
 .delete-board-btn:focus-visible {
-  outline: 2px solid #078ac5;
+  outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
 

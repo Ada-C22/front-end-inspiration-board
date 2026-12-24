@@ -1,12 +1,13 @@
-import PropTypes from "prop-types";
 import "./CardList.css";
 import Card from "./Card.jsx";
 
-const CardList = ({ cards, handleDeleteCard, handleLike }) => {
+const CardList = ({ cards = [], handleDeleteCard, handleLike }) => {
   if (cards.length === 0) {
     return (
       <div className="empty-board-message">
-        <span className="empty-board-icon">🌍</span>
+        <span className="empty-board-icon" aria-hidden="true">
+          🌍
+        </span>
         <h3>Your travel board is waiting!</h3>
         <p>
           No inspiration cards yet. Add your favorite destinations, travel
@@ -31,19 +32,6 @@ const CardList = ({ cards, handleDeleteCard, handleLike }) => {
       ))}
     </ul>
   );
-};
-
-CardList.propTypes = {
-  cards: PropTypes.arrayOf(
-    PropTypes.shape({
-      card_id: PropTypes.number.isRequired,
-      message: PropTypes.string.isRequired,
-      image_url: PropTypes.string,
-      likes_count: PropTypes.number.isRequired,
-    }),
-  ).isRequired,
-  handleDeleteCard: PropTypes.func.isRequired,
-  handleLike: PropTypes.func.isRequired,
 };
 
 export default CardList;

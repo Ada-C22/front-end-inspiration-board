@@ -55,9 +55,9 @@ describe("NewCardForm component", () => {
     await user.click(submitButton);
 
     expect(onAddCardCallback).not.toHaveBeenCalled();
-    expect(
-      screen.getByText(/please enter a travel destination or message/i),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /please enter a travel destination or message/i,
+    );
   });
 
   it("shows an image preview when a file is uploaded and passes it on submit", async () => {
@@ -92,21 +92,27 @@ describe("NewCardForm component", () => {
         image: file,
       }),
     );
+
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("does not submit when message is longer than 40 characters", async () => {
     const user = userEvent.setup();
     const onAddCardCallback = vi.fn();
+
     render(<NewCardForm onAddCardCallback={onAddCardCallback} />);
+
     const messageInput = screen.getByPlaceholderText(
       /where would you love to travel/i,
     );
     await user.type(messageInput, "a".repeat(41));
+
     const submitButton = screen.getByRole("button", { name: /add card/i });
     await user.click(submitButton);
-    expect(
-      screen.getByText(/message has to be 40 characters or less/i),
-    ).toBeInTheDocument();
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /message has to be 40 characters or less/i,
+    );
     expect(onAddCardCallback).not.toHaveBeenCalled();
   });
 });

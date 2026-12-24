@@ -1,16 +1,18 @@
 import { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
 import "./NewCardForm.css";
 
 const kNewCardForm = {
   message: "",
 };
 
+const ERROR_MESSAGE = "Message has to be 40 characters or less.";
+
 const NewCardForm = ({ onAddCardCallback }) => {
   const [newCard, setNewCard] = useState(kNewCardForm);
   const [preview, setPreview] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [imageFile, setImageFile] = useState(null);
+
   const fileInputRef = useRef(null);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === "message" && value.length > 40) {
-      setErrorMessage("Message has to be 40 characters or less");
+      setErrorMessage(ERROR_MESSAGE);
     } else {
       setErrorMessage("");
     }
@@ -60,7 +62,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
       setErrorMessage("Please enter a travel destination or message.");
       return;
     } else if (trimmedMessage.length > 40) {
-      setErrorMessage("Message has to be 40 characters or less.");
+      setErrorMessage(ERROR_MESSAGE);
       return;
     }
 
@@ -70,11 +72,8 @@ const NewCardForm = ({ onAddCardCallback }) => {
     });
 
     setNewCard(kNewCardForm);
-    setPreview("");
-    setImageFile(null);
+    handleRemoveImage();
     setErrorMessage("");
-
-    e.target.reset();
   };
 
   return (
@@ -82,6 +81,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
       <h2 className="new-card-form-title">✨ Add Travel Inspiration</h2>
 
       <div className="new-card-form-row">
+        <label htmlFor="new-card-message">Travel destination or message</label>
         <input
           className="new-card-input"
           name="message"
@@ -89,6 +89,8 @@ const NewCardForm = ({ onAddCardCallback }) => {
           placeholder="Where would you love to travel?"
           value={newCard.message}
           onChange={handleChange}
+          aria-describedby="new-card-counter"
+          aria-invalid={Boolean(errorMessage)}
         />
 
         <button className="new-card-submit" type="submit">
@@ -96,7 +98,9 @@ const NewCardForm = ({ onAddCardCallback }) => {
         </button>
       </div>
 
-      <p className="new-card-counter">{newCard.message.length}/40 characters</p>
+      <p id="new-card-counter" className="new-card-counter">
+        {newCard.message.length}/40 characters
+      </p>
 
       <div className="image-upload-section">
         <label htmlFor="imageUpload" className="upload-button">
@@ -107,7 +111,7 @@ const NewCardForm = ({ onAddCardCallback }) => {
           id="imageUpload"
           className="card-file-input"
           type="file"
-          accept="image/jpeg, image/jpg"
+          accept=".jpg,.jpeg,image/jpeg"
           ref={fileInputRef}
           onChange={handleImageChange}
         />
@@ -131,13 +135,13 @@ const NewCardForm = ({ onAddCardCallback }) => {
         )}
       </div>
 
-      {errorMessage && <p className="error-message">{errorMessage}</p>}
+      {errorMessage && (
+        <p className="error-message" role="alert">
+          {errorMessage}
+        </p>
+      )}
     </form>
   );
-};
-
-NewCardForm.propTypes = {
-  onAddCardCallback: PropTypes.func.isRequired,
 };
 
 export default NewCardForm;

@@ -1,4 +1,3 @@
-
 .card-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -19,7 +18,7 @@
   padding: 32px;
   text-align: center;
   background: white;
-  border: 2px dashed var(--border);
+  border: 2px dashed var(--secondary);
   border-radius: 16px;
   color: var(--muted);
 }
@@ -31,7 +30,7 @@
 
 .empty-board-message h3 {
   margin: 0 0 8px;
-  color: var(--navy);
+  color: var(--text);
   font-size: 1.2rem;
 }
 
@@ -45,5 +44,6 @@
   .card-list {
     grid-template-columns: 1fr;
     gap: 18px;
+    padding: 8px 0;
   }
 }

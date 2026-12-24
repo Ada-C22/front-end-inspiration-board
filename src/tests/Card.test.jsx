@@ -5,14 +5,14 @@ import Card from "../components/Card.jsx";
 import "@testing-library/jest-dom";
 
 describe("Card component", () => {
-  it("renders card message, likes count, and image", () => {
-    const card = {
-      card_id: 10,
-      message: "Visit Kyoto",
-      image_url: "https://example.com/kyoto.jpg",
-      likes_count: 2,
-    };
+  const card = {
+    card_id: 10,
+    message: "Visit Kyoto",
+    image_url: "https://example.com/kyoto.jpg",
+    likes_count: 2,
+  };
 
+  it("renders card message, likes count, and image", () => {
     render(
       <Card
         card_id={card.card_id}
@@ -36,29 +36,29 @@ describe("Card component", () => {
     const user = userEvent.setup();
     const handleLike = vi.fn();
     const handleDeleteCard = vi.fn();
-    const card = {
-      card_id: 10,
-      message: "Visit Kyoto",
-      image_url: null,
-      likes_count: 2,
-    };
 
     render(
       <Card
         card_id={card.card_id}
         message={card.message}
-        image_url={card.image_url}
+        image_url={null}
         likes_count={card.likes_count}
         handleLike={handleLike}
         handleDeleteCard={handleDeleteCard}
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /like/i }));
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /like visit kyoto\. 2 likes/i }),
+    );
     expect(handleLike).toHaveBeenCalledTimes(1);
     expect(handleLike).toHaveBeenCalledWith(card.card_id);
 
-    await user.click(screen.getByRole("button", { name: /delete/i }));
+    await user.click(
+      screen.getByRole("button", { name: /delete visit kyoto/i }),
+    );
     expect(handleDeleteCard).toHaveBeenCalledTimes(1);
     expect(handleDeleteCard).toHaveBeenCalledWith(card.card_id);
   });

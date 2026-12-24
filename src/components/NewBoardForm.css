@@ -1,4 +1,3 @@
-
 .new-board-form {
   display: flex;
   flex-direction: column;
@@ -34,8 +33,8 @@
 
 .new-board-input:focus {
   outline: none;
-  border-color: #597884;
-  box-shadow: 0 0 0 3px rgba(53, 169, 216, .13);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(53, 169, 216, 0.13);
 }
 
 .new-board-submit {
@@ -44,19 +43,12 @@
   color: #fff;
   font-size: 15px;
   font-weight: 750;
-  background: #5e7b88;
-  border: 1px solid #078ac5;
+  background: var(--primary);
+  border: none;
   border-radius: 10px;
-  cursor: pointer;
-  transition: background .15s ease;
+  transition: background 0.15s ease;
 }
 
 .new-board-submit:hover {
-  background: #729eb1;
-}
-
-.form-error {
-  margin: 0;
-  color: #df0e0e;
-  font-size: 15px;
+  background: var(--text);
 }

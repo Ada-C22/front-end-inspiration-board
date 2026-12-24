@@ -1,50 +1,46 @@
-import PropTypes from "prop-types";
 import "./Board.css";
 
-const Board = ({ board, onSelectBoard, isSelected = false, onDeleteBoard }) => {
+const Board = ({
+  board,
+  getSelectedBoardCards,
+  isSelected = false,
+  handleDeleteBoard,
+}) => {
   return (
     <li className="board-details">
       <button
         type="button"
         className={`board-select-btn ${isSelected ? "selected" : ""}`}
-        onClick={() => onSelectBoard(board)}
+        onClick={() => getSelectedBoardCards(board)}
+        aria-pressed={isSelected}
       >
-        <div className="board-title-row">
-          <h3>{board.title}</h3>
+        <span className="board-title-row">
+          <span className="board-title-text">{board.title}</span>
 
-          {isSelected && <span className="board-checkmark">✓</span>}
-        </div>
+          {isSelected && (
+            <span className="board-checkmark" aria-hidden="true">
+              ✓
+            </span>
+          )}
+        </span>
 
-        <p className="board-owner">
-          <span>♙</span>
+        <span className="board-owner">
+          <span aria-hidden="true">♙</span>
           Owner: {board.owner}
-        </p>
+        </span>
       </button>
+
       <button
         type="button"
         className="delete-board-btn"
-        onClick={(event) => {
-          event.stopPropagation();
-          onDeleteBoard(board.board_id);
-        }}
+        onClick={() => handleDeleteBoard(board.board_id)}
         aria-label={`Delete ${board.title} board`}
         title="Delete board"
       >
-        🗑️
+        <span aria-hidden="true">🗑️</span>
       </button>
     </li>
   );
-};
-
-Board.propTypes = {
-  board: PropTypes.shape({
-    board_id: PropTypes.number.isRequired,
-    title: PropTypes.string.isRequired,
-    owner: PropTypes.string.isRequired,
-  }).isRequired,
-  onSelectBoard: PropTypes.func.isRequired,
-  isSelected: PropTypes.bool,
-  onDeleteBoard: PropTypes.func.isRequired,
 };
 
 export default Board;

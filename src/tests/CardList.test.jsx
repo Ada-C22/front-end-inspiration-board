@@ -21,7 +21,11 @@ describe("CardList component", () => {
     ];
 
     render(
-      <CardList cards={cards} onLikeCard={vi.fn()} onDeleteCard={vi.fn()} />,
+      <CardList
+        cards={cards}
+        handleLike={vi.fn()}
+        handleDeleteCard={vi.fn()}
+      />,
     );
 
     expect(screen.getByText("Visit Kyoto")).toBeInTheDocument();
@@ -29,7 +33,9 @@ describe("CardList component", () => {
   });
 
   it("renders no cards when the list is empty", () => {
-    render(<CardList cards={[]} onLikeCard={vi.fn()} onDeleteCard={vi.fn()} />);
+    render(
+      <CardList cards={[]} handleLike={vi.fn()} handleDeleteCard={vi.fn()} />,
+    );
 
     expect(
       screen.queryByRole("button", { name: /like/i }),

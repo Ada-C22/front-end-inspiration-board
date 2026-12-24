@@ -1,139 +1,6 @@
-/* Theme palette section */
-.theme-section {
-  margin: 24px 0;
-  padding: 22px 25px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 22px;
-  box-shadow: 0 8px 25px rgba(35, 50, 40, 0.08);
-}
-
-.theme-title {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 18px;
-}
-
-.theme-title > span {
-  font-size: 30px;
-  color: #A67C52;
-}
-
-.theme-title h3 {
-  margin: 0;
-  font-size: 19px;
-  color: #354B3B;
-}
-
-.theme-title p {
-  margin: 5px 0 0;
-  font-size: 13px;
-  color: #777;
-}
-
-/* Palette button layout */
-.theme-palette {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-}
-
-/* Individual palette buttons */
-.palette-btn {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 19px;
-  border: 2px solid transparent;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-}
-
-.palette-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.12);
-}
-
-.palette-btn.active {
-  border-color: #354B3B;
-  box-shadow: 0 0 0 3px rgba(53, 75, 59, 0.12);
-  transform: translateY(-2px);
-}
-
-/* Three little color circles */
-.palette-dots {
-  display: flex;
-  gap: 3px;
-}
-
-.palette-dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-/* Bali */
-.palette-btn.bali {
-  background: #E5EDDF;
-  color: #354B3B;
-}
-.bali .palette-dots i:nth-child(1) { background: #52765B; }
-.bali .palette-dots i:nth-child(2) { background: #A8B89A; }
-.bali .palette-dots i:nth-child(3) { background: #D9A77A; }
-
-/* Sakura */
-.palette-btn.sakura {
-  background: #F8EDEF;
-  color: #854F65;
-}
-.sakura .palette-dots i:nth-child(1) { background: #A65F79; }
-.sakura .palette-dots i:nth-child(2) { background: #D99BAA; }
-.sakura .palette-dots i:nth-child(3) { background: #B9C9B8; }
-
-/* Ocean */
-.palette-btn.ocean {
-  background: #E4EFF1;
-  color: #315D70;
-}
-.ocean .palette-dots i:nth-child(1) { background: #315D70; }
-.ocean .palette-dots i:nth-child(2) { background: #9ABFC3; }
-.ocean .palette-dots i:nth-child(3) { background: #E9D5B5; }
-
-/* Desert */
-.palette-btn.desert {
-  background: #F3E8D8;
-  color: #815C42;
-}
-.desert .palette-dots i:nth-child(1) { background: #815C42; }
-.desert .palette-dots i:nth-child(2) { background: #C58F69; }
-.desert .palette-dots i:nth-child(3) { background: #D8C5A8; }
-
-/* Forest */
-.palette-btn.forest {
-  background: #E9E9DF;
-  color: #45534A;
-}
-.forest .palette-dots i:nth-child(1) { background: #45534A; }
-.forest .palette-dots i:nth-child(2) { background: #9AA68C; }
-.forest .palette-dots i:nth-child(3) { background: #C5A98A; }
-
-/* Mobile responsive */
-@media (max-width: 600px) {
-  .theme-palette {
-    gap: 9px;
-  }
-
-  .palette-btn {
-    padding: 9px 13px;
-    font-size: 12px;
-  }
-}
-
+/* ==========================================================================
+   1. Theme Variables
+   ========================================================================== */
 .app-shell,
 .app-shell[data-theme="ocean"] {
   --primary: #315D70;
@@ -141,92 +8,66 @@
   --accent: #E9D5B5;
   --page-bg: #E4EFF1;
   --text: #294B5B;
-  --panel-bg: rgba(255,255,255,0.85);
-  --header-bg: rgba(44,81,60,0.92);
+  --panel-bg: rgba(245, 252, 253, 0.87);
+  --header-bg: rgba(35, 77, 95, 0.93);
 }
 
-/* JAPAN SAKURA */
+.app-shell[data-theme="bali"] {
+  --primary: #52765B;
+  --secondary: #A8B89A;
+  --accent: #D9A77A;
+  --page-bg: #E5EDDF;
+  --text: #354B3B;
+  --panel-bg: rgba(247, 251, 244, 0.88);
+  --header-bg: rgba(53, 75, 59, 0.93);
+}
+
 .app-shell[data-theme="sakura"] {
   --primary: #A65F79;
   --secondary: #D99BAA;
   --accent: #B9C9B8;
   --page-bg: #F8EDEF;
   --text: #654653;
-  --panel-bg: rgba(255,248,250,0.88);
-  --header-bg: rgba(133,79,101,0.93);
+  --panel-bg: rgba(255, 248, 250, 0.88);
+  --header-bg: rgba(133, 79, 101, 0.93);
 }
 
-/* OCEAN */
-.app-shell[data-theme="ocean"] {
-  --primary: #315D70;
-  --secondary: #9ABFC3;
-  --accent: #E9D5B5;
-  --page-bg: #E4EFF1;
-  --text: #294B5B;
-  --panel-bg: rgba(245,252,253,0.87);
-  --header-bg: rgba(35,77,95,0.93);
-}
-
-/* DESERT */
 .app-shell[data-theme="desert"] {
   --primary: #815C42;
   --secondary: #C58F69;
   --accent: #D8C5A8;
   --page-bg: #F3E8D8;
   --text: #594331;
-  --panel-bg: rgba(255,249,239,0.87);
-  --header-bg: rgba(104,72,49,0.93);
+  --panel-bg: rgba(255, 249, 239, 0.87);
+  --header-bg: rgba(104, 72, 49, 0.93);
 }
 
-/* FOREST */
 .app-shell[data-theme="forest"] {
   --primary: #45534A;
   --secondary: #9AA68C;
   --accent: #C5A98A;
   --page-bg: #E9E9DF;
   --text: #354239;
-  --panel-bg: rgba(249,249,241,0.87);
-  --header-bg: rgba(54,72,59,0.93);
+  --panel-bg: rgba(249, 249, 241, 0.87);
+  --header-bg: rgba(54, 72, 59, 0.93);
 }
 
-/* Apply selected colors */
-.app-shell {
-  background-color: var(--page-bg);
-  color: var(--text);
-  transition: background-color 0.4s ease;
-}
-
-.app-header {
-  background: var(--primary);
-}
-
-button.primary-btn {
-  background: var(--primary);
-  color: white;
-}
-
-.panel,
-.main-content {
-  border-color: var(--secondary);
-}
-
+/* ==========================================================================
+   2. App Shell & Header
+   ========================================================================== */
 .app-shell {
   min-height: 100vh;
   padding: 22px 20px 36px;
-   /* Travel background image */
+  background-color: var(--page-bg);
   background-image:
-    linear-gradient(
-      rgba(244, 240, 229, 0.20),
-      rgba(244, 240, 229, 0.20)
-    ),
+    linear-gradient(rgba(244, 240, 229, 0.25), rgba(244, 240, 229, 0.25)),
     url("/images/travel-background.jpg");
-
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--text);
-  transition: background 0.3s ease;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 .app-header {
@@ -238,11 +79,12 @@ button.primary-btn {
   padding: 18px 30px;
   margin-bottom: 24px;
   color: #ffffff;
-  background: rgba(44, 81, 94, 0.9);
-  border: 1px solid rgba(255,255,255,0.3);
+  background: var(--header-bg);
+  border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 20px;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
 }
 
 .app-brand {
@@ -267,14 +109,15 @@ button.primary-btn {
 
 .app-header h1 {
   margin: 0 0 5px;
+  color: #ffffff;
   font-size: clamp(20px, 2vw, 25px);
   font-weight: 800;
-  letter-spacing: -.8px;
+  letter-spacing: -0.8px;
 }
 
 .app-subtitle {
   margin: 0;
-  color: #9ba9bc;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 14px;
 }
 
@@ -298,6 +141,118 @@ button.primary-btn {
   border-radius: 24px;
 }
 
+/* ==========================================================================
+   3. Theme Palette Selector
+   ========================================================================== */
+.theme-section {
+  margin: 24px 0;
+  padding: 22px 25px;
+  background: var(--panel-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--secondary);
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(35, 50, 40, 0.08);
+}
+
+.theme-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.theme-title > span {
+  font-size: 30px;
+  color: #a67c52;
+}
+
+.theme-title h2 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.theme-title p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.theme-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.palette-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 19px;
+  border: 2px solid transparent;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.palette-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 7px 15px rgba(0, 0, 0, 0.12);
+}
+
+.palette-btn.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(53, 75, 59, 0.12);
+  transform: translateY(-2px);
+}
+
+.palette-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.palette-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Bali */
+.palette-btn.bali { background: #E5EDDF; color: #354B3B; }
+.bali .palette-dots i:nth-child(1) { background: #52765B; }
+.bali .palette-dots i:nth-child(2) { background: #A8B89A; }
+.bali .palette-dots i:nth-child(3) { background: #D9A77A; }
+
+/* Sakura */
+.palette-btn.sakura { background: #F8EDEF; color: #854F65; }
+.sakura .palette-dots i:nth-child(1) { background: #A65F79; }
+.sakura .palette-dots i:nth-child(2) { background: #D99BAA; }
+.sakura .palette-dots i:nth-child(3) { background: #B9C9B8; }
+
+/* Ocean */
+.palette-btn.ocean { background: #E4EFF1; color: #315D70; }
+.ocean .palette-dots i:nth-child(1) { background: #315D70; }
+.ocean .palette-dots i:nth-child(2) { background: #9ABFC3; }
+.ocean .palette-dots i:nth-child(3) { background: #E9D5B5; }
+
+/* Desert */
+.palette-btn.desert { background: #F3E8D8; color: #815C42; }
+.desert .palette-dots i:nth-child(1) { background: #815C42; }
+.desert .palette-dots i:nth-child(2) { background: #C58F69; }
+.desert .palette-dots i:nth-child(3) { background: #D8C5A8; }
+
+/* Forest */
+.palette-btn.forest { background: #E9E9DF; color: #45534A; }
+.forest .palette-dots i:nth-child(1) { background: #45534A; }
+.forest .palette-dots i:nth-child(2) { background: #9AA68C; }
+.forest .palette-dots i:nth-child(3) { background: #C5A98A; }
+
+/* ==========================================================================
+   4. Main Layout & Panels
+   ========================================================================== */
 .app-layout {
   display: grid;
   grid-template-columns: minmax(280px, 382px) minmax(0, 1fr);
@@ -312,14 +267,18 @@ button.primary-btn {
   min-width: 0;
 }
 
+.panel,
+.main-content {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--secondary);
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(40, 50, 40, 0.1);
+}
+
 .panel {
   padding: 20px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(40, 50, 40, 0.10);
 }
 
 .panel-heading {
@@ -332,7 +291,7 @@ button.primary-btn {
 
 .panel-heading h2 {
   margin: 0;
-  color: #202b3d;
+  color: var(--text);
   font-size: 19px;
   font-weight: 750;
 }
@@ -341,104 +300,14 @@ button.primary-btn {
   min-width: 0;
   min-height: 600px;
   padding: 30px;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(40, 50, 40, 0.10);
 }
 
-@media (max-width: 900px) {
-  .app-layout { grid-template-columns: 1fr; }
-  .sidebar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-
-/* MAIN WEBSITE */
-.app-shell {
-  min-height: 100vh;
-  padding: 22px 20px 36px;
-
-  background-image:
-    linear-gradient(
-      rgba(244,240,229,0.25),
-      rgba(244,240,229,0.25)
-    ),
-    url("/images/travel-background.jpg");
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-
-  background-color: var(--page-bg);
-  color: var(--text);
-  transition: color 0.4s ease;
-}
-
-/* HEADER */
-.app-header {
-  min-height: 96px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 18px 30px;
-  margin-bottom: 24px;
-
-  color: white;
-  background: var(--header-bg);
-
-  border: 1px solid rgba(255,255,255,0.4);
-  border-radius: 20px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 22px rgba(0,0,0,0.12);
-}
-
-/* HEADER TEXT */
-.app-header h1 {
-  color: white;
-}
-
-.app-subtitle {
-  color: rgba(255,255,255,0.8);
-}
-
-/* SIDEBAR PANELS */
-.panel {
-  padding: 20px;
-  background: var(--panel-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--secondary);
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(40,50,40,0.10);
-}
-
-/* MAIN CONTENT */
-.main-content {
-  min-width: 0;
-  min-height: 600px;
-  padding: 30px;
-
-  background: var(--panel-bg);
-  backdrop-filter: blur(12px);
-
-  border: 1px solid var(--secondary);
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(40,50,40,0.10);
-}
-
-/* HEADINGS */
-.panel-heading h2,
-.theme-title h3 {
-  color: var(--text);
-}
-
-/* PRIMARY BUTTONS */
+/* ==========================================================================
+   5. Buttons & Transitions
+   ========================================================================== */
 button.primary-btn {
   background: var(--primary);
-  color: white;
+  color: #ffffff;
   border: none;
   border-radius: 12px;
   padding: 11px 18px;
@@ -449,17 +318,64 @@ button.primary-btn:hover {
   background: var(--text);
 }
 
-/* GENERAL TRANSITIONS */
 .panel,
 .main-content,
 .app-header,
+.theme-section,
 button {
   transition: background-color 0.3s ease,
               color 0.3s ease,
               border-color 0.3s ease;
 }
 
-/* RESPONSIVE */
+.toggle-form-button {
+  padding: 7px 14px;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+  background: transparent;
+  border: 1.5px solid var(--secondary);
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.toggle-form-button:hover {
+  color: #ffffff;
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.card-list-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 40px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.72);
+  border: 2px dashed var(--secondary);
+  border-radius: 20px;
+}
+
+.card-list-empty h2 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(20px, 2.2vw, 25px);
+  font-weight: 800;
+}
+
+.card-list-empty p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints
+   ========================================================================== */
 @media (max-width: 900px) {
   .app-layout {
     grid-template-columns: 1fr;
@@ -467,7 +383,7 @@ button {
 
   .sidebar {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0,1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -480,6 +396,15 @@ button {
     align-items: flex-start;
     flex-direction: column;
     padding: 18px;
+  }
+
+  .theme-palette {
+    gap: 9px;
+  }
+
+  .palette-btn {
+    padding: 9px 13px;
+    font-size: 12px;
   }
 
   .sidebar {

@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import "./Card.css";
 
 const Card = ({
@@ -25,7 +24,7 @@ const Card = ({
             type="button"
             className="like-button"
             onClick={() => handleLike(card_id)}
-            aria-label={`Like ${message}. ${likes_count} likes`}
+            aria-label={`Like ${message}. ${likes_count} ${likes_count === 1 ? "like" : "likes"}`}
           >
             <span aria-hidden="true">♡</span>
             <span>{likes_count}</span>
@@ -35,6 +34,7 @@ const Card = ({
             type="button"
             className="delete-card-button"
             onClick={() => handleDeleteCard(card_id)}
+            aria-label={`Delete ${message}`}
           >
             Delete
           </button>
@@ -42,15 +42,6 @@ const Card = ({
       </div>
     </li>
   );
-};
-
-Card.propTypes = {
-  card_id: PropTypes.number.isRequired,
-  message: PropTypes.string.isRequired,
-  image_url: PropTypes.string,
-  handleDeleteCard: PropTypes.func.isRequired,
-  handleLike: PropTypes.func.isRequired,
-  likes_count: PropTypes.number.isRequired,
 };
 
 export default Card;

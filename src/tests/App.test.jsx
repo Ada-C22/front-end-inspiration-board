@@ -30,9 +30,12 @@ describe("App component", () => {
 
     render(<App />);
 
+    expect(await screen.findByText("Japan Trip")).toBeInTheDocument();
+
     const toggleButton = screen.getByRole("button", { name: /hide form/i });
     await user.click(toggleButton);
 
+    expect(toggleButton).toHaveAttribute("aria-expanded", "false");
     expect(
       screen.getByRole("button", { name: /show form/i }),
     ).toBeInTheDocument();
@@ -62,7 +65,7 @@ describe("App component", () => {
     render(<App />);
 
     const boardButton = await screen.findByRole("button", {
-      name: /japan trip/i,
+      name: /^japan trip/i,
     });
     await user.click(boardButton);
 
@@ -76,6 +79,7 @@ describe("App component", () => {
     axios.post.mockResolvedValueOnce({
       data: { board_id: 2, title: "Italy Trip", owner: "Angelyn" },
     });
+
     render(<App />);
 
     const boardTitleInput = screen.getByLabelText(/board title/i);
@@ -83,6 +87,7 @@ describe("App component", () => {
     const createBoardButton = screen.getByRole("button", {
       name: /create board/i,
     });
+
     await user.type(boardTitleInput, "Italy Trip");
     await user.type(boardOwnerInput, "Angelyn");
     await user.click(createBoardButton);
@@ -103,24 +108,28 @@ describe("App component", () => {
     axios.post.mockResolvedValueOnce({
       data: {
         card_id: 20,
-        message: "Eat ramen",
+        message: "Eat Ramen",
         image_url: null,
         likes_count: 0,
       },
     });
+
     render(<App />);
+
     const boardButton = await screen.findByRole("button", {
-      name: /italy trip/i,
+      name: /^italy trip/i,
     });
     await user.click(boardButton);
+
     const cardTitleInput = await screen.findByPlaceholderText(
       /where would you love to travel/i,
     );
     await user.type(cardTitleInput, "Eat Ramen");
+
     const createCardButton = screen.getByRole("button", { name: /add card/i });
     await user.click(createCardButton);
 
-    expect(await screen.findByText("Eat ramen")).toBeInTheDocument();
+    expect(await screen.findByText("Eat Ramen")).toBeInTheDocument();
   });
 
   it("likes a card and deletes it", async () => {
@@ -151,20 +160,23 @@ describe("App component", () => {
       },
     });
     axios.delete.mockResolvedValueOnce({});
+
     render(<App />);
+
     const boardButton = await screen.findByRole("button", {
-      name: /italy trip/i,
+      name: /^italy trip/i,
     });
     await user.click(boardButton);
-    await screen.findByRole("button", { name: /like visit kyoto/i });
 
-    const likeButton = screen.getByRole("button", {
+    const likeButton = await screen.findByRole("button", {
       name: /like visit kyoto/i,
     });
     await user.click(likeButton);
     expect(await screen.findByText("3")).toBeInTheDocument();
 
-    const deleteButton = screen.getByRole("button", { name: /delete/i });
+    const deleteButton = screen.getByRole("button", {
+      name: /delete visit kyoto/i,
+    });
     await user.click(deleteButton);
 
     await waitFor(() =>
@@ -212,7 +224,9 @@ describe("App component", () => {
       "Mango",
     ]);
 
-    const sortSelect = screen.getByRole("combobox");
+    const sortSelect = screen.getByRole("combobox", {
+      name: /sort inspiration cards/i,
+    });
     await user.selectOptions(sortSelect, "alphabetical");
 
     const alphaCards = screen.getAllByText(/Apple|Mango|Zebra/);

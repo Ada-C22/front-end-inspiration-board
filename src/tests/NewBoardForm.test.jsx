@@ -51,5 +51,8 @@ describe("NewBoardForm component", () => {
     await user.click(submitButton);
 
     expect(onAddBoardCallback).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /please enter both a board title and owner/i,
+    );
   });
 });
