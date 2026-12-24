@@ -1,6 +1,6 @@
 # 🌍 Explore the World – Travel Inspiration Board
 
-**Discover places.** Save inspiration. **Plan your next adventure.**
+**Discover places.** Save inspirations. **Plan your next adventures.**
 
 ## 📸 Preview
 
@@ -188,7 +188,7 @@ This approach separates image storage from application data and allows images to
 The application uses independent frontend and backend deployments:
 
 - **Frontend (AWS Amplify):** [https://front-end-inspiration-board.amplify.app/](https://front-end-inspiration-board.amplify.app/)
-- **Backend API (AWS CloudFront / Elastic Beanstalk):** [https://d2jm5n1twpx8hy.cloudfront.net/boards](https://d2jm5n1twpx8hy.cloudfront.net/boards)
+- **Backend API (AWS CloudFront / Elastic Beanstalk):** [https://d2jm5n1twpx8hy.cloudfront.net](https://d2jm5n1twpx8hy.cloudfront.net)
 - **Frontend Repository:** [https://github.com/angelynaliem/front-end-inspiration-board](https://github.com/angelynaliem/front-end-inspiration-board)
 - **Backend Repository:** [https://github.com/cmerkle1/back-end-inspiration-board](https://github.com/cmerkle1/back-end-inspiration-board)
 
