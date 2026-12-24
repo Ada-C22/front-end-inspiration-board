@@ -198,4 +198,8 @@ The frontend communicates with the deployed Flask API through environment-based 
 
 - User authentication and private boards
 - Backend-powered sorting and pagination for large card collections
-- Drag-and
+- Drag-and-drop card reordering and cross-board organization for a more intuitive visual workflow
+- Automated image cleanup on card deletion, triggering a backend or Lambda process to remove orphaned files from S3
+- TypeScript migration
+- Frontend CI/CD checks 
+- Expanded cloud monitoring and rate limiting 
