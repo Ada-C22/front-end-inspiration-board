@@ -302,15 +302,22 @@ function App() {
                 </p>
               )}
 
-              <select
-                value={sortBy}
-                onChange={handleSortBy}
-                aria-label="Sort inspiration cards"
-              >
-                <option value="card_id">Sort by ID</option>
-                <option value="alphabetical">Sort by Alphabetical order</option>
-                <option value="likes_count">Sort by No. of likes</option>
-              </select>
+              <div className="sort-bar">
+                <label htmlFor="sort-cards" className="sort-label">
+                  Sort by
+                </label>
+                <select
+                  id="sort-cards"
+                  className="sort-select"
+                  value={sortBy}
+                  onChange={handleSortBy}
+                  aria-label="Sort inspiration cards"
+                >
+                  <option value="card_id">ID (Default)</option>
+                  <option value="alphabetical">Alphabetical</option>
+                  <option value="likes_count">Most Likes</option>
+                </select>
+              </div>
 
               <CardList
                 cards={sortedCards}
