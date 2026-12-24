@@ -53,7 +53,7 @@ function App() {
   };
 
   const getAllBoards = () => {
-    return getAllBoardsApi()
+    getAllBoardsApi()
       .then((boards) => {
         setBoardData(boards);
       })
